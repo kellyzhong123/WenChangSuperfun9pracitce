@@ -1,0 +1,3557 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="canopy">
+  <title>Super Fun 9 遊戲化適性闖關｜六年級英語學習挑戰</title>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Canopy-inspired eye-friendly natural palette */
+      --background: #faf6ef;
+      --surface-container-low: #ffffff;
+      --surface-container: #f0eae0;
+      --surface-container-high: #e4dccd;
+
+      /* Ink */
+      --on-surface: #232a24;
+      --on-surface-variant: #4a544b;
+
+      /* Lines */
+      --outline: #7a8279;
+      --outline-variant: #d2cbbd;
+
+      /* Accents */
+      --primary: #2f6846;
+      --on-primary: #ffffff;
+      --primary-container: #d8efe0;
+      --on-primary-container: #18442a;
+      --secondary: #4e6151;
+      --tertiary: #8f561c;
+      --tertiary-container: #f5dfb8;
+      --on-tertiary-container: #5c3409;
+      --error: #b33430;
+      --error-container: #fbe4e2;
+      --on-error-container: #7a1c19;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #287246;
+      --positive-container: #daf2e2;
+      --warning: #9c6311;
+      --warning-container: #fdf0d2;
+      --focus: #2f6846;
+
+      /* Data series */
+      --data-1: #2f6846;
+      --data-2: #8f561c;
+      --data-3: #3b6b7d;
+      --data-context: #c6bfb0;
+
+      /* Fonts (User-mandated English Comic Sans + Traditional Chinese) */
+      --font-en: "Comic Sans MS", "Comic Sans", cursive, sans-serif;
+      --font-zh: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      --font-headline: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      --font-body: "Comic Sans MS", "Comic Sans", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      --font-label: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+
+      /* Type scale (Focused Tool + generous 18px-22px English readability) */
+      --display-size: clamp(1.65rem, 1.3rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.55vw, 1.55rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.25rem);
+      --body-size: clamp(0.95rem, 0.92rem + 0.15vw, 1.05rem);
+      --en-lg-size: clamp(1.2rem, 1.1rem + 0.45vw, 1.45rem);
+      --en-md-size: clamp(1.125rem, 1.05rem + 0.25vw, 1.25rem);
+      --label-size: 0.8125rem;
+
+      /* Shape */
+      --rounded: 0.75rem;
+      --rounded-lg: 1.125rem;
+      --rounded-full: 9999px;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.25rem;
+      --space-2xl: 3.5rem;
+
+      /* Effects */
+      --shadow-soft: 0 4px 18px rgba(35, 42, 36, 0.06);
+      --shadow-lift: 0 8px 24px rgba(35, 42, 36, 0.10);
+      --border-soft: 1px solid var(--outline-variant);
+      --border-control: 2px solid var(--outline-variant);
+      --border-active: 2px solid var(--primary);
+      --border-error: 2px solid var(--error);
+      --border-warning: 2px solid var(--warning);
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 380ms;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header {
+      position: static !important;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* English text mandatory styling */
+    .en {
+      font-family: var(--font-en);
+      font-size: var(--en-md-size);
+      letter-spacing: 0.01em;
+      line-height: 1.45;
+    }
+
+    .en-lg {
+      font-family: var(--font-en);
+      font-size: var(--en-lg-size);
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      line-height: 1.4;
+    }
+
+    /* Page layout */
+    .app-shell {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: var(--space-md) var(--space-lg) var(--space-xl);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .app-shell * {
+      min-width: 0;
+    }
+
+    /* Top Bar */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--border-soft);
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .brand-badge {
+      width: 48px;
+      height: 48px;
+      border-radius: var(--rounded);
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: var(--headline-size);
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--on-surface);
+    }
+
+    .brand-sub {
+      margin: 0;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* Buttons (minimum 48x48 touch target) */
+    .btn {
+      min-height: 48px;
+      min-width: 48px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded);
+      border: var(--border-control);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: var(--body-size);
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      transition: transform var(--dur-micro) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+      text-decoration: none;
+    }
+
+    .btn:hover:not(:disabled) {
+      background-color: var(--surface-container);
+      transform: translateY(-1px);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--on-primary-container);
+      border-color: var(--on-primary-container);
+      box-shadow: var(--shadow-lift);
+    }
+
+    .btn-secondary {
+      background-color: var(--surface-container);
+      border-color: var(--outline-variant);
+      color: var(--on-surface);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background-color: var(--surface-container-high);
+    }
+
+    .btn-warning {
+      background-color: var(--tertiary-container);
+      border-color: var(--warning);
+      color: var(--on-tertiary-container);
+    }
+
+    .btn-speech {
+      min-height: 48px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      border: 2px solid var(--primary);
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: transform var(--dur-micro) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-speech:hover {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      transform: translateY(-1px);
+    }
+
+    /* Screens */
+    .screen {
+      display: none;
+      flex-direction: column;
+      gap: var(--space-lg);
+      animation: fadeSlideIn var(--dur-short) var(--ease-out);
+    }
+
+    .screen.active {
+      display: flex;
+    }
+
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Home Screen */
+    .hero-panel {
+      background-color: var(--surface-container-low);
+      border: var(--border-soft);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-soft);
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: end;
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background-color: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      margin-bottom: var(--space-sm);
+    }
+
+    .hero-title {
+      margin: 0 0 var(--space-xs);
+      font-size: var(--display-size);
+      font-weight: 800;
+      line-height: 1.2;
+      color: var(--on-surface);
+    }
+
+    .hero-desc {
+      margin: 0;
+      color: var(--on-surface-variant);
+      max-width: 58ch;
+    }
+
+    .profile-box {
+      background-color: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .input-label {
+      display: block;
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface);
+      margin-bottom: var(--space-xs);
+    }
+
+    .text-input {
+      width: 100%;
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--border-control);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: var(--body-size);
+    }
+
+    .text-input:focus {
+      border-color: var(--primary);
+    }
+
+    .profile-stats {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Unit Grid */
+    .section-heading {
+      margin: 0;
+      font-size: var(--headline-size);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    .section-hint {
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+    }
+
+    .unit-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .unit-card {
+      background-color: var(--surface-container-low);
+      border: var(--border-control);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      min-height: 140px;
+      transition: transform var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  border-color var(--dur-short) var(--ease-out),
+                  background-color var(--dur-short) var(--ease-out);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .unit-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-lift);
+    }
+
+    .unit-card.is-mix {
+      background-color: var(--primary-container);
+      border-color: var(--primary);
+      grid-column: 1 / -1;
+      min-height: auto;
+    }
+
+    .unit-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      width: 100%;
+    }
+
+    .unit-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+
+    .unit-card.is-mix .unit-tag {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .unit-stars {
+      font-size: 1rem;
+      color: var(--tertiary);
+      font-weight: 700;
+    }
+
+    .unit-title-en {
+      margin: 0;
+      font-family: var(--font-en);
+      font-size: var(--en-md-size);
+      font-weight: 700;
+      color: var(--on-surface);
+      line-height: 1.35;
+    }
+
+    .unit-meta {
+      margin: 0;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-top: auto;
+    }
+
+    /* Feature strips on Home */
+    .feature-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .feature-pill {
+      background-color: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+
+    .feature-icon {
+      font-size: 1.35rem;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .feature-text strong {
+      display: block;
+      font-size: var(--body-size);
+      color: var(--on-surface);
+    }
+
+    .feature-text span {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Game Screen */
+    .hud-panel {
+      background-color: var(--surface-container-low);
+      border: var(--border-soft);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .hud-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    .hud-unit-name {
+      font-weight: 700;
+      color: var(--on-surface);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    .hud-badges {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    .combo-pill {
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      background-color: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      font-weight: 700;
+      font-size: var(--label-size);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .energy-wrap {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+
+    .node-track {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      flex: 1;
+      flex-wrap: wrap;
+    }
+
+    .progress-node {
+      min-width: 36px;
+      height: 36px;
+      padding: 0 var(--space-xs);
+      border-radius: var(--rounded-full);
+      background-color: var(--surface-container);
+      color: var(--on-surface-variant);
+      border: 2px solid var(--outline-variant);
+      font-size: var(--label-size);
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform var(--dur-short) var(--ease-out),
+                  background-color var(--dur-short) var(--ease-out);
+    }
+
+    .progress-node.is-current {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      transform: scale(1.08);
+    }
+
+    .progress-node.is-done {
+      background-color: var(--positive-container);
+      color: var(--positive);
+      border-color: var(--positive);
+    }
+
+    .progress-node.is-corrected {
+      background-color: var(--warning-container);
+      color: var(--warning);
+      border-color: var(--warning);
+    }
+
+    .progress-node.is-revenge {
+      border-style: dashed;
+      border-color: var(--error);
+    }
+
+    .energy-bar-track {
+      width: 150px;
+      height: 12px;
+      border-radius: var(--rounded-full);
+      background-color: var(--surface-container-high);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .energy-bar-fill {
+      height: 100%;
+      background-color: var(--primary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Question Card */
+    .question-card {
+      background-color: var(--surface-container-low);
+      border: var(--border-soft);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .revenge-banner {
+      background-color: var(--error-container);
+      color: var(--on-error-container);
+      border: 2px solid var(--error);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .q-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    .q-tags {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    .domain-pill {
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 700;
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+    }
+
+    .domain-pill.is-vocab {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .domain-pill.is-grammar {
+      background-color: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+
+    .domain-pill.is-phonics {
+      background-color: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+
+    .type-pill {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 600;
+    }
+
+    .q-prompt-box {
+      background-color: var(--background);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .q-instruction {
+      margin: 0;
+      font-size: var(--body-size);
+      color: var(--on-surface-variant);
+      font-weight: 600;
+    }
+
+    .q-stem-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+
+    .q-stem-content {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      flex: 1;
+    }
+
+    .q-emoji {
+      font-size: 2.25rem;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .q-english {
+      margin: 0;
+      font-family: var(--font-en);
+      font-size: var(--en-lg-size);
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+
+    /* Interactive Answer Areas */
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+
+    .option-btn {
+      min-height: 56px;
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--border-control);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      text-align: left;
+      transition: transform var(--dur-micro) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .option-btn:hover:not(:disabled) {
+      background-color: var(--surface-container);
+      border-color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-btn.is-correct {
+      background-color: var(--positive-container);
+      border-color: var(--positive);
+      color: var(--on-primary-container);
+    }
+
+    .option-btn.is-wrong {
+      background-color: var(--error-container);
+      border-color: var(--error);
+      color: var(--on-error-container);
+    }
+
+    .option-letter {
+      width: 32px;
+      height: 32px;
+      border-radius: var(--rounded-full);
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+      font-family: var(--font-en);
+      font-weight: 700;
+      font-size: 1rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .option-btn.is-correct .option-letter {
+      background-color: var(--positive);
+      color: var(--on-primary);
+    }
+
+    .option-btn.is-wrong .option-letter {
+      background-color: var(--error);
+      color: var(--on-error);
+    }
+
+    .option-text {
+      font-family: var(--font-en);
+      font-size: var(--en-md-size);
+      font-weight: 700;
+      word-break: break-word;
+    }
+
+    /* Scramble UI */
+    .scramble-tray {
+      min-height: 72px;
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border: 2px dashed var(--outline);
+      background-color: var(--surface-container);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .scramble-placeholder {
+      color: var(--on-surface-variant);
+      font-size: var(--body-size);
+    }
+
+    .word-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .word-chip {
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--border-control);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-en);
+      font-size: var(--en-md-size);
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform var(--dur-micro) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .word-chip:hover:not(:disabled) {
+      border-color: var(--primary);
+      background-color: var(--primary-container);
+      transform: translateY(-2px);
+    }
+
+    .word-chip.in-tray {
+      background-color: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+    }
+
+    .word-chip:disabled {
+      opacity: 0.35;
+      cursor: default;
+    }
+
+    .scramble-controls {
+      display: flex;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    /* Debug Detective UI */
+    .debug-sentence {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding: var(--space-sm) 0;
+    }
+
+    .debug-segment {
+      min-height: 52px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--border-control);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-en);
+      font-size: var(--en-lg-size);
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: underline;
+      text-decoration-style: dotted;
+      text-underline-offset: 5px;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .debug-segment:hover:not(:disabled) {
+      background-color: var(--surface-container);
+      border-color: var(--primary);
+    }
+
+    .debug-segment.is-target-found {
+      background-color: var(--warning-container);
+      border-color: var(--warning);
+      color: var(--on-tertiary-container);
+      text-decoration: line-through;
+    }
+
+    .debug-segment.is-not-bug {
+      background-color: var(--surface-container);
+      opacity: 0.65;
+    }
+
+    .debug-fix-panel {
+      background-color: var(--primary-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .debug-fix-title {
+      margin: 0;
+      font-weight: 700;
+      color: var(--on-primary-container);
+    }
+
+    /* Feedback & Micro-Coach */
+    .feedback-box {
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: none;
+      flex-direction: column;
+      gap: var(--space-sm);
+      animation: fadeSlideIn var(--dur-short) var(--ease-out);
+    }
+
+    .feedback-box.show {
+      display: flex;
+    }
+
+    .feedback-box.is-success {
+      background-color: var(--positive-container);
+      border: 2px solid var(--positive);
+      color: var(--on-primary-container);
+    }
+
+    .feedback-box.is-coach {
+      background-color: var(--warning-container);
+      border: 2px solid var(--warning);
+      color: var(--on-tertiary-container);
+    }
+
+    .feedback-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    .feedback-title {
+      margin: 0;
+      font-size: var(--subhead-size);
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .feedback-body {
+      margin: 0;
+      font-size: var(--body-size);
+    }
+
+    .compare-strip {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      font-family: var(--font-en);
+      font-size: var(--en-md-size);
+      font-weight: 700;
+    }
+
+    .compare-bad {
+      color: var(--error);
+    }
+
+    .compare-good {
+      color: var(--positive);
+    }
+
+    .clue-text {
+      background-color: var(--surface-container-low);
+      border-left: 4px solid var(--primary);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--space-xs);
+      color: var(--on-surface);
+      display: none;
+    }
+
+    .clue-text.show {
+      display: block;
+    }
+
+    .coach-actions {
+      display: flex;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+      margin-top: var(--space-xs);
+    }
+
+    /* Diagnostic Report Card (Compact 1-screen screenshot friendly) */
+    .report-wrap {
+      max-width: 760px;
+      width: 100%;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .diagnostic-card {
+      background-color: var(--surface-container-low);
+      border: 2px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-lift);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .diag-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--border-soft);
+    }
+
+    .diag-identity {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .diag-kicker {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .diag-title {
+      margin: 0;
+      font-size: var(--headline-size);
+      font-weight: 800;
+      line-height: 1.25;
+    }
+
+    .diag-meta {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .diag-badge-box {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      text-align: center;
+      min-width: 150px;
+    }
+
+    .diag-stars {
+      font-size: 1.35rem;
+      line-height: 1.2;
+    }
+
+    .diag-rank {
+      font-weight: 800;
+      font-size: var(--body-size);
+    }
+
+    .diag-kpis {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .kpi-tile {
+      background-color: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      text-align: center;
+    }
+
+    .kpi-val {
+      font-size: var(--headline-size);
+      font-weight: 800;
+      color: var(--on-surface);
+      line-height: 1.2;
+    }
+
+    .kpi-lbl {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Mastery Bar Chart (Pure HTML/CSS) */
+    .mastery-section {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .mastery-title {
+      margin: 0;
+      font-size: var(--body-size);
+      font-weight: 800;
+      color: var(--on-surface);
+    }
+
+    .mastery-row {
+      display: grid;
+      grid-template-columns: minmax(120px, 1.1fr) minmax(0, 2fr) auto;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .mastery-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+
+    .mastery-track {
+      height: 16px;
+      border-radius: var(--rounded-full);
+      background-color: var(--surface-container);
+      overflow: hidden;
+    }
+
+    .mastery-fill {
+      height: 100%;
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+
+    .mastery-fill.is-green {
+      background-color: var(--positive);
+    }
+
+    .mastery-fill.is-yellow {
+      background-color: var(--warning);
+    }
+
+    .mastery-fill.is-red {
+      background-color: var(--error);
+    }
+
+    .light-badge {
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      white-space: nowrap;
+    }
+
+    .light-badge.is-green {
+      background-color: var(--positive-container);
+      color: var(--positive);
+    }
+
+    .light-badge.is-yellow {
+      background-color: var(--warning-container);
+      color: var(--warning);
+    }
+
+    .light-badge.is-red {
+      background-color: var(--error-container);
+      color: var(--error);
+    }
+
+    /* Advice Box */
+    .advice-box {
+      background-color: var(--background);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+
+    .advice-title {
+      margin: 0 0 var(--space-xs);
+      font-size: var(--body-size);
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .advice-list {
+      margin: 0;
+      padding-left: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      font-size: var(--body-size);
+    }
+
+    .diag-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+      padding-top: var(--space-sm);
+      border-top: var(--border-soft);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .report-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    /* Clean Screenshot Mode */
+    body.screenshot-mode .top-bar,
+    body.screenshot-mode .app-footer,
+    body.screenshot-mode .report-actions {
+      display: none;
+    }
+
+    body.screenshot-mode .app-shell {
+      justify-content: center;
+      padding-top: var(--space-lg);
+      padding-bottom: var(--space-lg);
+    }
+
+    .exit-screenshot-btn {
+      display: none;
+      position: fixed;
+      top: var(--space-sm);
+      right: var(--space-sm);
+      z-index: 20;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: var(--border-control);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: var(--label-size);
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: var(--shadow-soft);
+    }
+
+    body.screenshot-mode .exit-screenshot-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    /* Persistent Page Footer */
+    .app-footer {
+      margin-top: auto;
+      padding-top: var(--space-md);
+      border-top: var(--border-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 640px) {
+      .app-shell {
+        padding: var(--space-sm) var(--space-md) var(--space-lg);
+      }
+
+      .hero-panel {
+        grid-template-columns: 1fr;
+        padding: var(--space-md);
+      }
+
+      .question-card, .diagnostic-card {
+        padding: var(--space-md);
+      }
+
+      .diag-kpis {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .mastery-row {
+        grid-template-columns: 1fr auto;
+      }
+
+      .mastery-track {
+        grid-column: 1 / -1;
+        order: 3;
+      }
+
+      .energy-bar-track {
+        width: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <button type="button" id="exit-screenshot-btn" class="exit-screenshot-btn" onclick="toggleScreenshotMode(false)">
+    ✕ 退出截圖模式
+  </button>
+
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="brand-group">
+        <div class="brand-badge" aria-hidden="true">🌿</div>
+        <div>
+          <h1 class="brand-title"><span class="en">Super Fun 9</span> 適性冒險闖關</h1>
+          <p class="brand-sub">國小六年級上學期｜隨機題庫 × 錯題微教練 × 學習診斷卡</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button type="button" id="btn-home-nav" class="btn btn-secondary" onclick="confirmReturnHome()" style="display: none;">
+          🏠 選擇單元
+        </button>
+      </div>
+    </header>
+
+    <!-- SCREEN 1: HOME / UNIT SELECTOR -->
+    <main id="screen-home" class="screen active">
+      <section class="hero-panel" aria-label="冒險準備區">
+        <div>
+          <span class="hero-kicker">🌱 護眼清爽版・防背答案動態出題</span>
+          <h2 class="hero-title">準備好挑戰英語闖關了嗎？</h2>
+          <p class="hero-desc">
+            每次進入關卡都會重新洗牌抽選 6 題，涵蓋<strong>單字動詞</strong>、<strong>句型除錯</strong>與<strong>自然發音</strong>。答錯時「微提示小卡」會立刻陪你釐清觀念，並在關卡後段派出「弱點復仇題」幫你真正學會！
+          </p>
+        </div>
+
+        <div class="profile-box">
+          <div>
+            <label for="student-name" class="input-label">冒險者暱稱 / 班級座號（選填，將印在診斷卡上）</label>
+            <input type="text" id="student-name" class="text-input" maxlength="24" placeholder="例如：601-12 小宇" oninput="saveNickname(this.value)">
+          </div>
+          <div class="profile-stats">
+            <span id="saved-progress-summary">🌟 尚無通關紀錄，選一個單元開始冒險吧！</span>
+            <button type="button" id="btn-clear-progress" class="btn btn-secondary" style="min-height: 44px; padding: var(--space-xs) var(--space-sm); font-size: var(--label-size); display: none;" onclick="resetAllProgress(this)">
+              清除紀錄
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section aria-label="單元選擇">
+        <div class="section-heading">
+          <span>選擇單元關卡</span>
+          <span class="section-hint">支援手機觸控與鍵盤操作・點擊即可出發</span>
+        </div>
+
+        <div id="unit-grid" class="unit-grid" style="margin-top: var(--space-md);">
+          <!-- Rendered dynamically -->
+        </div>
+      </section>
+
+      <section class="feature-strip" aria-label="學習特色">
+        <div class="feature-pill">
+          <span class="feature-icon" aria-hidden="true">🎲</span>
+          <div class="feature-text">
+            <strong>隨機洗牌防背答案</strong>
+            <span>題號與選項每次隨機重排，練習真功夫</span>
+          </div>
+        </div>
+        <div class="feature-pill">
+          <span class="feature-icon" aria-hidden="true">🩹</span>
+          <div class="feature-text">
+            <strong>錯題微教練＋復仇題</strong>
+            <span>即時規則提示，同觀念換題再戰一次</span>
+          </div>
+        </div>
+        <div class="feature-pill">
+          <span class="feature-icon" aria-hidden="true">📸</span>
+          <div class="feature-text">
+            <strong>一屏學習診斷成果卡</strong>
+            <span>三維掌握燈號與溫暖建議，方便截圖繳交</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- SCREEN 2: GAMEPLAY -->
+    <section id="screen-game" class="screen" aria-label="闖關作答區">
+      <div class="hud-panel">
+        <div class="hud-top">
+          <div class="hud-unit-name">
+            <span id="hud-unit-label" class="en">Unit 1</span>
+            <span id="hud-progress-text" style="color: var(--on-surface-variant); font-size: var(--label-size);">第 1 / 6 關</span>
+          </div>
+          <div class="hud-badges">
+            <span id="hud-combo" class="combo-pill" style="display: none;">🔥 2 Combo!</span>
+            <span id="hud-score" class="unit-tag">⚡ 能量 0%</span>
+          </div>
+        </div>
+
+        <div class="energy-wrap">
+          <div id="node-track" class="node-track" aria-label="關卡進度節點"></div>
+          <div class="energy-bar-track" aria-hidden="true">
+            <div id="energy-bar-fill" class="energy-bar-fill" style="width: 0%;"></div>
+          </div>
+        </div>
+      </div>
+
+      <article id="question-card" class="question-card">
+        <div id="revenge-banner" class="revenge-banner" style="display: none;">
+          <span aria-hidden="true">🔥</span>
+          <span>弱點復仇戰！剛剛練習過的規則，現在換一題馬上來驗證實力！</span>
+        </div>
+
+        <div class="q-header">
+          <div class="q-tags">
+            <span id="q-domain-pill" class="domain-pill">單字與動詞</span>
+            <span id="q-type-pill" class="type-pill">四選一快問快答</span>
+          </div>
+          <button type="button" id="btn-speak" class="btn-speech" onclick="speakCurrentPrompt()">
+            🔊 聽發音
+          </button>
+        </div>
+
+        <div class="q-prompt-box">
+          <p id="q-instruction" class="q-instruction">選出最適合填入空格的單字：</p>
+          <div class="q-stem-row">
+            <div class="q-stem-content">
+              <span id="q-emoji" class="q-emoji" aria-hidden="true">🏕️</span>
+              <p id="q-english" class="q-english"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dynamic interactive container -->
+        <div id="interaction-area"></div>
+
+        <!-- Feedback & Micro-Coach -->
+        <div id="feedback-box" class="feedback-box" role="status" aria-live="polite">
+          <div class="feedback-head">
+            <h3 id="feedback-title" class="feedback-title"></h3>
+          </div>
+          <p id="feedback-body" class="feedback-body"></p>
+          <div id="compare-strip" class="compare-strip" style="display: none;">
+            <span id="compare-bad" class="compare-bad"></span>
+            <span id="compare-good" class="compare-good"></span>
+          </div>
+          <div id="clue-text" class="clue-text"></div>
+          <div id="coach-actions" class="coach-actions"></div>
+        </div>
+      </article>
+    </section>
+
+    <!-- SCREEN 3: DIAGNOSTIC REPORT CARD -->
+    <section id="screen-report" class="screen" aria-label="學習診斷成果卡">
+      <div class="report-wrap">
+        <div id="diagnostic-card" class="diagnostic-card">
+          <div class="diag-header">
+            <div class="diag-identity">
+              <span class="diag-kicker">🌿 SUPER FUN 9 學習建議診斷卡</span>
+              <h2 id="diag-unit-title" class="diag-title">Unit 1 闖關成果</h2>
+              <div id="diag-meta" class="diag-meta">冒險者：六年級同學｜日期：2026/12/18</div>
+            </div>
+            <div class="diag-badge-box">
+              <div id="diag-stars" class="diag-stars">⭐⭐⭐</div>
+              <div id="diag-rank" class="diag-rank">英語探險王</div>
+            </div>
+          </div>
+
+          <div class="diag-kpis">
+            <div class="kpi-tile">
+              <div id="kpi-accuracy" class="kpi-val">100%</div>
+              <div class="kpi-lbl">初試答對率</div>
+            </div>
+            <div class="kpi-tile">
+              <div id="kpi-combo" class="kpi-val">6</div>
+              <div class="kpi-lbl">最高連勝 Combo</div>
+            </div>
+            <div class="kpi-tile">
+              <div id="kpi-revenge" class="kpi-val">全對過關</div>
+              <div class="kpi-lbl">補強復仇戰績</div>
+            </div>
+          </div>
+
+          <div class="mastery-section">
+            <h3 class="mastery-title">三大核心面向掌握度</h3>
+
+            <div class="mastery-row">
+              <span class="mastery-label">單字與動詞 (<span class="en" style="font-size: 0.9rem;">Vocab</span>)</span>
+              <div class="mastery-track"><div id="bar-vocab" class="mastery-fill is-green" style="width: 100%;"></div></div>
+              <span id="light-vocab" class="light-badge is-green">🟢 精熟 100%</span>
+            </div>
+
+            <div class="mastery-row">
+              <span class="mastery-label">句型與文法 (<span class="en" style="font-size: 0.9rem;">Grammar</span>)</span>
+              <div class="mastery-track"><div id="bar-grammar" class="mastery-fill is-green" style="width: 100%;"></div></div>
+              <span id="light-grammar" class="light-badge is-green">🟢 精熟 100%</span>
+            </div>
+
+            <div class="mastery-row">
+              <span class="mastery-label">自然發音 (<span class="en" style="font-size: 0.9rem;">Phonics</span>)</span>
+              <div class="mastery-track"><div id="bar-phonics" class="mastery-fill is-green" style="width: 100%;"></div></div>
+              <span id="light-phonics" class="light-badge is-green">🟢 精熟 100%</span>
+            </div>
+          </div>
+
+          <div class="advice-box">
+            <h3 class="advice-title">💡 專屬學習行動建議</h3>
+            <ul id="advice-list" class="advice-list"></ul>
+          </div>
+
+          <div class="diag-footer">
+            <span>雙語適性題庫：每次出題皆重新隨機洗牌</span>
+            <span>2026 Kelly Zhong All rights reserved</span>
+          </div>
+        </div>
+
+        <div class="report-actions">
+          <button type="button" class="btn btn-primary" onclick="toggleScreenshotMode(true)">
+            📸 純淨截圖模式
+          </button>
+          <button type="button" class="btn btn-warning" onclick="replayCurrentUnit()">
+            🔄 重新挑戰（全新題目組合）
+          </button>
+          <button type="button" class="btn btn-secondary" onclick="goHome()">
+            🏠 選擇其他單元
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="app-footer">
+      <span>Super Fun 9（六年級上學期）遊戲化適性學習網頁｜離線可用</span>
+      <span>2026 Kelly Zhong All rights reserved</span>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    /* ==========================================================
+       1. UNITS & CONCEPT METADATA (Grounded in Super Fun 9)
+       ========================================================== */
+    const UNITS = [
+      {
+        id: `U1`,
+        badge: `Unit 1`,
+        titleEn: `What Did You Do This Summer Vacation?`,
+        descZh: `暑假活動片語・規則過去式 -ed 字尾與發音 [d]/[t]/[ɪd]`,
+        emoji: `🏖️`
+      },
+      {
+        id: `U2`,
+        badge: `Unit 2`,
+        titleEn: `We Won the First Prize in the Race`,
+        descZh: `運動會不規則過去式 (ran, won, lost)・L Blends`,
+        emoji: `🏆`
+      },
+      {
+        id: `R1`,
+        badge: `Review 1`,
+        titleEn: `Review 1 (Units 1–2 綜合挑戰)`,
+        descZh: `跨單元比較規則與不規則過去式、-ed 與 L Blends`,
+        emoji: `🧭`
+      },
+      {
+        id: `U3`,
+        badge: `Unit 3`,
+        titleEn: `My Grandmother Gave Me a Watch`,
+        descZh: `授與動詞過去式・受格代名詞 (me/him/her)・R Blends`,
+        emoji: `⌚`
+      },
+      {
+        id: `U4`,
+        badge: `Unit 4`,
+        titleEn: `When Is Your Birthday?`,
+        descZh: `十二個月份拼寫・所有格 's 與介系詞 in・S Blends`,
+        emoji: `🎂`
+      },
+      {
+        id: `R2`,
+        badge: `Review 2`,
+        titleEn: `Review 2 (Units 3–4 綜合挑戰)`,
+        descZh: `整合授與問答、節慶月份與 R/S Blends 拼讀`,
+        emoji: `🎁`
+      },
+      {
+        id: `ALL`,
+        badge: `全冊大混戰`,
+        titleEn: `All Units Challenge (Units 1–4 隨機混戰)`,
+        descZh: `從第九冊全冊題庫隨機抽 6 題，全面檢核六年級上學期實力！`,
+        emoji: `🚀`,
+        isMix: true
+      }
+    ];
+
+    const CONCEPT_ADVICE = {
+      u1_regular_ed_form: `規則動詞過去式要多留意字尾變化：字尾有 e 直接加 d（move→moved），短母音＋單子音記得重複字尾再加 ed（mop→mopped, shop→shopped）。`,
+      u1_did_base_verb: `記住口訣「Did 是過去式小幫手」：問句或否定句裡出現 Did / didn't 後，後面的動作要變回原形動詞（Did you stay...? / I didn't stay...）。`,
+      u1_pronoun_them: `當前面提到複數的人事物（例如 my grandparents），後面要改用受格代名詞 them 才不會重複囉！`,
+      u1_ed_sound: `分辨 -ed 三種發音：[t] 常接在無聲子音後（watched, cooked）、[d] 接在有聲子音/母音後（played, opened）、只有字尾 t 或 d 才多唸一音節 [ɪd]（landed, painted, shouted）。`,
+      u2_irregular_past: `Unit 2 的不規則過去式（run→ran、win→won、lose→lost、take→took、fall→fell、do→did）不能直接加 ed，建議朗讀配對記憶！`,
+      u2_sports_pattern: `詢問運動會活動用 What did you do on Sports Day?；Did you...? 問句答完 Yes/No 後，肯定句動詞要換成過去式喔！`,
+      u2_l_blends: `練習 L Blends（bl, pl, fl, sl, cl, gl）時，嘴巴先準備好第一個子音，再順暢滑進 l 的音，兩個字母不要分開唸。`,
+      u3_dative_irregular: `Unit 3 的授與動詞過去式要特別熟記：buy→bought、give→gave、send→sent、write→wrote、make→made，還有拼法相同但過去式唸作 [rɛd] 的 read！`,
+      u3_object_pronoun: `動詞後面的「對象」要用受格代名詞（me, you, him, her, us, them），例如 He wrote me the letter. / I wrote her a letter.。`,
+      u3_r_blends: `唸 R Blends（br, pr, dr, tr, cr, gr, fr）時要讓舌頭直接捲入 r 的混音，不要在中間多加母音拆開唸喔！`,
+      u4_months_in: `十二個月份首字母一定要大寫（如 February, October），搭配月份時介系詞要用 in（in January, in November），不是 on！`,
+      u4_possessive_birthday: `問「誰的」生日要留意所有格：人名後面要加 's（Leo's birthday），人稱代名詞要轉成 my / your / his / her / their。`,
+      u4_s_blends: `區分 S Blends（sm, sn, sp, st, sc, sk, sw）時，先輕輕吹出 s 的氣音，再立刻銜接後面的子音（如 spider, snail, swing）。`
+    };
+
+    /* ==========================================================
+       2. COMPLETE QUESTION BANK (72 Curated Questions)
+       Note: Every string uses backticks to avoid quote escaping issues.
+       Every conceptTag has >= 2 distinct questions for revenge injection!
+       ========================================================== */
+    const QUESTION_BANK = [
+      /* ---------------- UNIT 1 (16) ---------------- */
+      {
+        id: `u1_v1`, unit: `U1`, domain: `Vocab`, type: `mcq`, conceptTag: `u1_regular_ed_form`,
+        emoji: `🧹`,
+        instruction: `選出正確的過去式動詞填入句子：`,
+        stem: `Yesterday, I ____ the floor to help my mom.`,
+        speech: `Yesterday, I mopped the floor to help my mom.`,
+        options: [`mopped`, `moped`, `mop`, `mopping`],
+        answer: `mopped`,
+        coachTip: `mop 是「短母音 o + 單子音 p」結尾，變成過去式時要先重複字尾 p，再加 ed！`,
+        wrongVsRight: [`❌ moped`, `✅ mopped`],
+        clue: `跟 shop → shopped 一樣，字尾要雙寫 p 喔！`
+      },
+      {
+        id: `u1_v2`, unit: `U1`, domain: `Vocab`, type: `mcq`, conceptTag: `u1_regular_ed_form`,
+        emoji: `🏠`,
+        instruction: `依句意選出最適合的過去式片語動詞：`,
+        stem: `Last month, my family ____ to a new house near the park.`,
+        speech: `Last month, my family moved to a new house near the park.`,
+        options: [`moved`, `mopped`, `picked`, `baked`],
+        answer: `moved`,
+        coachTip: `搬進新家是 move to a new house，move 字尾已經有 e，過去式只要加 d 變成 moved！`,
+        wrongVsRight: [`❌ moveed`, `✅ moved`],
+        clue: `想一想「搬家」的動詞是哪一個？`
+      },
+      {
+        id: `u1_v3`, unit: `U1`, domain: `Vocab`, type: `mcq`, conceptTag: `u1_regular_ed_form`,
+        emoji: `🍓`,
+        instruction: `依圖片與句意選出正確的動詞：`,
+        stem: `Grandma and I ____ fruit on the farm this morning.`,
+        speech: `Grandma and I picked fruit on the farm this morning.`,
+        options: [`picked`, `shopped`, `stayed`, `joined`],
+        answer: `picked`,
+        coachTip: `「採水果」是 pick fruit，過去式直接加 ed 變成 picked！`,
+        wrongVsRight: [`❌ shopped fruit`, `✅ picked fruit`],
+        clue: `在農場（on the farm）可以採收水果喔！`
+      },
+      {
+        id: `u1_v4`, unit: `U1`, domain: `Vocab`, type: `mcq`, conceptTag: `u1_regular_ed_form`,
+        emoji: `🛒`,
+        instruction: `選出拼寫正確的過去式動詞：`,
+        stem: `Emma ____ for food at the supermarket yesterday.`,
+        speech: `Emma shopped for food at the supermarket yesterday.`,
+        options: [`shopped`, `shoped`, `shop`, `shopping`],
+        answer: `shopped`,
+        coachTip: `shop 也是「短母音 o + p」結尾，加 ed 前一定要雙寫字尾 p，變成 shopped！`,
+        wrongVsRight: [`❌ shoped`, `✅ shopped`],
+        clue: `記得 shop for food 過去式有兩個 p 喔！`
+      },
+      {
+        id: `u1_v5`, unit: `U1`, domain: `Vocab`, type: `mcq`, conceptTag: `u1_regular_ed_form`,
+        emoji: `⛺`,
+        instruction: `依句意選出最適合的動詞：`,
+        stem: `Kevin ____ a summer camp and made many new friends.`,
+        speech: `Kevin joined a summer camp and made many new friends.`,
+        options: [`joined`, `baked`, `worked`, `mopped`],
+        answer: `joined`,
+        coachTip: `「參加夏令營」是 join a summer camp，過去式為 joined。`,
+        wrongVsRight: [`❌ baked a camp`, `✅ joined a summer camp`],
+        clue: `a summer camp 搭配「參加」這個動作喔！`
+      },
+      {
+        id: `u1_v6`, unit: `U1`, domain: `Vocab`, type: `mcq`, conceptTag: `u1_regular_ed_form`,
+        emoji: `🎂`,
+        instruction: `選出最適合填入的過去式動詞：`,
+        stem: `My sister ____ a chocolate cake for Dad's birthday.`,
+        speech: `My sister baked a chocolate cake for Dad's birthday.`,
+        options: [`baked`, `visited`, `stayed`, `worked`],
+        answer: `baked`,
+        coachTip: `「烤蛋糕」是 bake a cake，字尾有 e，過去式直接加 d 變成 baked。`,
+        wrongVsRight: [`❌ bakeed`, `✅ baked`],
+        clue: `巧克力蛋糕是用「烘烤」做出來的！`
+      },
+      {
+        id: `u1_g1`, unit: `U1`, domain: `Grammar`, type: `debug`, conceptTag: `u1_did_base_verb`,
+        emoji: `🕵️`,
+        instruction: `找出句子裡「文法寫錯」的片段，並點擊改成正確寫法：`,
+        stem: `Did you stayed up late last night?`,
+        speech: `Did you stay up late last night?`,
+        segments: [`Did you`, `stayed`, `up late`, `last night?`],
+        bugIndex: 1,
+        fixOptions: [`stay`, `stays`, `staying`],
+        correctFix: `stay`,
+        coachTip: `動詞前面已經有 Did 幫忙表示過去式了，後面的動詞要變回原形 stay 喔！`,
+        wrongVsRight: [`❌ Did you stayed...?`, `✅ Did you stay...?`],
+        clue: `看到問句開頭有 Did，動作就不用再加 -ed 囉！`
+      },
+      {
+        id: `u1_g2`, unit: `U1`, domain: `Grammar`, type: `mcq`, conceptTag: `u1_did_base_verb`,
+        emoji: `🌙`,
+        instruction: `選出正確的動詞形式完成否定句：`,
+        stem: `No, I didn't. I didn't ____ late last night.`,
+        speech: `No, I didn't. I didn't stay up late last night.`,
+        options: [`stay up`, `stayed up`, `staying up`, `stays up`],
+        answer: `stay up`,
+        coachTip: `否定句裡出現 didn't 時，後面的動詞也要用原形 stay up，不能加 ed！`,
+        wrongVsRight: [`❌ I didn't stayed up`, `✅ I didn't stay up`],
+        clue: `didn't 跟 Did 一樣，後面都要接原形動詞喔！`
+      },
+      {
+        id: `u1_g3`, unit: `U1`, domain: `Grammar`, type: `scramble`, conceptTag: `u1_did_base_verb`,
+        emoji: `🧩`,
+        instruction: `點擊單字積木，依序排成正確的英文問句：`,
+        stem: `詢問對方「你上週末做了什麼？」`,
+        speech: `What did you do last weekend?`,
+        tokens: [`What`, `did`, `you`, `do`, `last`, `weekend?`],
+        coachTip: `過去式疑問句的順序是：疑問詞 What + 助動詞 did + 主詞 you + 原形動詞 do + 時間 last weekend?`,
+        wrongVsRight: [`❌ What you did do...?`, `✅ What did you do last weekend?`],
+        clue: `開頭先放疑問詞 What，接著放助動詞 did！`
+      },
+      {
+        id: `u1_g4`, unit: `U1`, domain: `Grammar`, type: `mcq`, conceptTag: `u1_pronoun_them`,
+        emoji: `👴`,
+        instruction: `選出正確的代名詞，指代前面提過的祖父母：`,
+        stem: `I visited my grandparents yesterday. I helped ____ on the farm.`,
+        speech: `I visited my grandparents yesterday. I helped them on the farm.`,
+        options: [`them`, `they`, `him`, `her`],
+        answer: `them`,
+        coachTip: `my grandparents 是「他們」（兩個人以上），放在動詞 helped 後面當受詞時，要寫成 them！`,
+        wrongVsRight: [`❌ I helped they`, `✅ I helped them`],
+        clue: `動詞後面要放受格：they 變成 ____。`
+      },
+      {
+        id: `u1_g5`, unit: `U1`, domain: `Grammar`, type: `debug`, conceptTag: `u1_pronoun_them`,
+        emoji: `🚜`,
+        instruction: `找出句子裡「代名詞用錯」的片段並修正：`,
+        stem: `My grandparents live on a farm. I visited they last Sunday.`,
+        speech: `My grandparents live on a farm. I visited them last Sunday.`,
+        segments: [`My grandparents live`, `on a farm.`, `I visited`, `they last Sunday.`],
+        bugIndex: 3,
+        fixOptions: [`them last Sunday.`, `their last Sunday.`, `him last Sunday.`],
+        correctFix: `them last Sunday.`,
+        coachTip: `在動詞 visited 後面，要用受格代名詞 them 來代替前面提過的祖父母（my grandparents）！`,
+        wrongVsRight: [`❌ I visited they`, `✅ I visited them`],
+        clue: `they 只能當主詞放在句首，放在 visited 後面要改用哪個字？`
+      },
+      {
+        id: `u1_p1`, unit: `U1`, domain: `Phonics`, type: `phonics_sort`, conceptTag: `u1_ed_sound`,
+        emoji: `📺`,
+        instruction: `聽發音辨別：watched 的字尾 -ed 應該歸類在哪一個聲音家族？`,
+        stem: `watched`,
+        speech: `watched`,
+        options: [`[t] (像 cooked)`, `[d] (像 played)`, `[ɪd] (像 landed)`],
+        answer: `[t] (像 cooked)`,
+        coachTip: `watch 字尾的 ch 是無聲子音，所以加上 -ed 會跟無聲的 [t] 連在一起唸成 [watʃt]！`,
+        wrongVsRight: [`❌ watch-ed 唸兩音節`, `✅ watched 字尾唸 [t]`],
+        clue: `發 watch 的尾音時，摸摸喉嚨不會震動，所以選無聲的 [t]！`
+      },
+      {
+        id: `u1_p2`, unit: `U1`, domain: `Phonics`, type: `phonics_sort`, conceptTag: `u1_ed_sound`,
+        emoji: `🚪`,
+        instruction: `聽發音辨別：opened 的字尾 -ed 唸作哪一種聲音？`,
+        stem: `opened`,
+        speech: `opened`,
+        options: [`[t] (像 fished)`, `[d] (像 called)`, `[ɪd] (像 painted)`],
+        answer: `[d] (像 called)`,
+        coachTip: `open 字尾的 n 是有聲子音（喉嚨會震動），所以 -ed 會順著唸成有聲的 [d]！`,
+        wrongVsRight: [`❌ open-ed 唸 [ɪd]`, `✅ opened 字尾唸 [d]`],
+        clue: `只有 t 或 d 結尾的字，加 -ed 才會唸成 [ɪd] 喔！`
+      },
+      {
+        id: `u1_p3`, unit: `U1`, domain: `Phonics`, type: `phonics_sort`, conceptTag: `u1_ed_sound`,
+        emoji: `🎨`,
+        instruction: `聽發音辨別：painted 的字尾 -ed 屬於哪一組發音？`,
+        stem: `painted`,
+        speech: `painted`,
+        options: [`[t] (像 watched)`, `[d] (像 opened)`, `[ɪd] (像 shouted)`],
+        answer: `[ɪd] (像 shouted)`,
+        coachTip: `paint 原形就是 t 結尾！為了讓字尾清楚，加上 -ed 會多唸出一個音節 [ɪd]！`,
+        wrongVsRight: [`❌ 只唸一個音節`, `✅ paint + ed 唸作 [ɪd]`],
+        clue: `看看 paint 最後一個字母是什麼？t 或 d 結尾就會唸 [ɪd]！`
+      },
+      {
+        id: `u1_p4`, unit: `U1`, domain: `Phonics`, type: `mcq`, conceptTag: `u1_ed_sound`,
+        emoji: `🎣`,
+        instruction: `選出字尾 -ed 發音與 fished（字尾唸 [t]）相同的單字：`,
+        stem: `fished [t] ＝ ____`,
+        speech: `fished`,
+        options: [`cooked`, `called`, `landed`, `played`],
+        answer: `cooked`,
+        coachTip: `fish 和 cook 都是無聲子音結尾，所以 fished 和 cooked 的字尾都唸 [t]！`,
+        wrongVsRight: [`❌ called / played [d]`, `✅ cooked [t]`],
+        clue: `先唸唸看 cook，尾音 k 不會震動喉嚨，所以加 -ed 也唸 [t]！`
+      },
+      {
+        id: `u1_p5`, unit: `U1`, domain: `Phonics`, type: `mcq`, conceptTag: `u1_ed_sound`,
+        emoji: `📣`,
+        instruction: `選出字尾 -ed 唸作 [ɪd]（多出一個音節）的單字：`,
+        stem: `Which word ends with the [ɪd] sound?`,
+        speech: `shouted`,
+        options: [`shouted`, `watched`, `opened`, `called`],
+        answer: `shouted`,
+        coachTip: `shout 原形是 t 結尾，因此 shouted 會唸出兩個音節，字尾是 [ɪd]！`,
+        wrongVsRight: [`❌ watched [t] / called [d]`, `✅ shouted [ɪd]`],
+        clue: `找找看哪一個單字在加 -ed 之前，最後一個字母是 t 或 d！`
+      },
+
+      /* ---------------- UNIT 2 (16) ---------------- */
+      {
+        id: `u2_v1`, unit: `U2`, domain: `Vocab`, type: `mcq`, conceptTag: `u2_irregular_past`,
+        emoji: `🏃`,
+        instruction: `選出「跑大隊接力」正確的不規則過去式：`,
+        stem: `On Sports Day, I ____ in a relay race with my classmates.`,
+        speech: `On Sports Day, I ran in a relay race with my classmates.`,
+        options: [`ran`, `run`, `runned`, `running`],
+        answer: `ran`,
+        coachTip: `run 是不規則動詞，過去式不能加 ed，要改成 ran（中間的 u 變成 a）！`,
+        wrongVsRight: [`❌ runned`, `✅ ran`],
+        clue: `Sports Day 是過去發生的事，run 的過去式拼成 r_n！`
+      },
+      {
+        id: `u2_v2`, unit: `U2`, domain: `Vocab`, type: `mcq`, conceptTag: `u2_irregular_past`,
+        emoji: `🥇`,
+        instruction: `選出「贏得第一名」正確的過去式動詞：`,
+        stem: `Hooray! Our class ____ the first prize in the race!`,
+        speech: `Hooray! Our class won the first prize in the race!`,
+        options: [`won`, `win`, `winned`, `lost`],
+        answer: `won`,
+        coachTip: `win（贏）的不規則過去式是 won（讀音像 one），不能寫成 winned！`,
+        wrongVsRight: [`❌ winned`, `✅ won`],
+        clue: `Hooray 表示歡呼，所以選「贏得」的過去式！`
+      },
+      {
+        id: `u2_v3`, unit: `U2`, domain: `Vocab`, type: `mcq`, conceptTag: `u2_irregular_past`,
+        emoji: `🩹`,
+        instruction: `選出「跌倒」正確的過去式動詞：`,
+        stem: `Poor Leo! He ____ down during the race, but he stood up again.`,
+        speech: `Poor Leo! He fell down during the race, but he stood up again.`,
+        options: [`fell`, `fall`, `falled`, `felt`],
+        answer: `fell`,
+        coachTip: `fall down（跌倒）的過去式是不規則變化 fell（a 變成 e），注意不要跟 feel→felt 搞混喔！`,
+        wrongVsRight: [`❌ falled down`, `✅ fell down`],
+        clue: `stood up（站起來）是過去式，前面 fall down 也要用過去式！`
+      },
+      {
+        id: `u2_v4`, unit: `U2`, domain: `Vocab`, type: `mcq`, conceptTag: `u2_irregular_past`,
+        emoji: `📷`,
+        instruction: `選出「拍照」正確的過去式動詞：`,
+        stem: `My dad ____ many nice pictures of us on Sports Day.`,
+        speech: `My dad took many nice pictures of us on Sports Day.`,
+        options: [`took`, `take`, `taked`, `taken`],
+        answer: `took`,
+        coachTip: `take pictures（拍照）的過去式是 took，是不規則變化，不能加 d 喔！`,
+        wrongVsRight: [`❌ taked pictures`, `✅ took pictures`],
+        clue: `take 的過去式是 t_ _k！`
+      },
+      {
+        id: `u2_v5`, unit: `U2`, domain: `Vocab`, type: `mcq`, conceptTag: `u2_irregular_past`,
+        emoji: `😢`,
+        instruction: `依句意選出「輸掉比賽」的過去式動詞：`,
+        stem: `We ____ the race and cried, but our teacher cheered us on.`,
+        speech: `We lost the race and cried, but our teacher cheered us on.`,
+        options: [`lost`, `lose`, `losed`, `won`],
+        answer: `lost`,
+        coachTip: `lose（輸掉）的過去式是 lost；哭泣 cry 則是去 y 加 ied 變成 cried！`,
+        wrongVsRight: [`❌ losed the race`, `✅ lost the race`],
+        clue: `後面提到 cried（哭了），代表比賽結果是「輸了」！`
+      },
+      {
+        id: `u2_v6`, unit: `U2`, domain: `Vocab`, type: `mcq`, conceptTag: `u2_irregular_past`,
+        emoji: `🤸`,
+        instruction: `選出「做暖身運動」正確的過去式動詞：`,
+        stem: `Before the race, we ____ warm-ups together on the field.`,
+        speech: `Before the race, we did warm-ups together on the field.`,
+        options: [`did`, `do`, `doed`, `does`],
+        answer: `did`,
+        coachTip: `do warm-ups（做暖身）或 do the long jump（跳遠）的過去式，都要把 do 換成 did！`,
+        wrongVsRight: [`❌ doed warm-ups`, `✅ did warm-ups`],
+        clue: `do 的過去式是不規則的三個字母喔！`
+      },
+      {
+        id: `u2_g1`, unit: `U2`, domain: `Grammar`, type: `scramble`, conceptTag: `u2_sports_pattern`,
+        emoji: `🏅`,
+        instruction: `點擊單字積木，排成問句「你在運動會做了什麼？」：`,
+        stem: `重組運動會過去式問句`,
+        speech: `What did you do on Sports Day?`,
+        tokens: [`What`, `did`, `you`, `do`, `on`, `Sports Day?`],
+        coachTip: `特定節日 Sports Day 前面的介系詞要用 on，問句順序為 What + did + you + do + on Sports Day?`,
+        wrongVsRight: [`❌ in Sports Day`, `✅ on Sports Day`],
+        clue: `注意「運動會那天」用的介系詞是 on 喔！`
+      },
+      {
+        id: `u2_g2`, unit: `U2`, domain: `Grammar`, type: `debug`, conceptTag: `u2_sports_pattern`,
+        emoji: `🕵️`,
+        instruction: `找出問句中的文法錯誤並點擊修正：`,
+        stem: `Did you won the first prize in the race?`,
+        speech: `Did you win the first prize in the race?`,
+        segments: [`Did you`, `won`, `the first prize`, `in the race?`],
+        bugIndex: 1,
+        fixOptions: [`win`, `wins`, `winning`],
+        correctFix: `win`,
+        coachTip: `句首已經有 Did 表示過去時間，後面的動作要回復成原形動詞 win！`,
+        wrongVsRight: [`❌ Did you won...?`, `✅ Did you win...?`],
+        clue: `Did 後面不能再放過去式 won 喔！`
+      },
+      {
+        id: `u2_g3`, unit: `U2`, domain: `Grammar`, type: `mcq`, conceptTag: `u2_sports_pattern`,
+        emoji: `🏃‍♀️`,
+        instruction: `選出最合適的肯定回答：`,
+        stem: `A: Did Amy do the long jump? B: Yes, ____.`,
+        speech: `Did Amy do the long jump? Yes, she did. She did the long jump.`,
+        options: [
+          `she did. She did the long jump.`,
+          `she does. She does the long jump.`,
+          `I did. I ran in a relay race.`,
+          `she didn't. She cheered Mary on.`
+        ],
+        answer: `she did. She did the long jump.`,
+        coachTip: `問句主詞是 Amy（女生），用 did 提問且回答 Yes，因此簡答用 she did，詳答用過去式 did the long jump！`,
+        wrongVsRight: [`❌ Yes, she does.`, `✅ Yes, she did.`],
+        clue: `Amy 是女生，而且回答是 Yes 喔！`
+      },
+      {
+        id: `u2_g4`, unit: `U2`, domain: `Grammar`, type: `debug`, conceptTag: `u2_irregular_past`,
+        emoji: `📣`,
+        instruction: `找出句子裡「過去式拼寫錯誤」的片段：`,
+        stem: `I cheered Mary on, and she runned fast.`,
+        speech: `I cheered Mary on, and she ran fast.`,
+        segments: [`I cheered`, `Mary on,`, `and she`, `runned fast.`],
+        bugIndex: 3,
+        fixOptions: [`ran fast.`, `run fast.`, `runs fast.`],
+        correctFix: `ran fast.`,
+        coachTip: `run 是不規則變化，過去式要寫成 ran，沒有 runned 這個字喔！`,
+        wrongVsRight: [`❌ she runned fast.`, `✅ she ran fast.`],
+        clue: `找找看有沒有把不規則動詞直接加上 -ed 的錯誤！`
+      },
+      {
+        id: `u2_g5`, unit: `U2`, domain: `Grammar`, type: `scramble`, conceptTag: `u2_sports_pattern`,
+        emoji: `🧩`,
+        instruction: `把單字積木排成完整的否定回應：`,
+        stem: `「不，我沒有。我輸了這場比賽。」`,
+        speech: `No, I didn't. I lost the race.`,
+        tokens: [`No,`, `I`, `didn't.`, `I`, `lost`, `the`, `race.`],
+        coachTip: `先用 No, I didn't. 簡答，再用過去式 lost 說明實際結果：I lost the race.`,
+        wrongVsRight: [`❌ No, I did.`, `✅ No, I didn't. I lost the race.`],
+        clue: `「輸掉比賽」要用過去式 lost！`
+      },
+      {
+        id: `u2_p1`, unit: `U2`, domain: `Phonics`, type: `phonics_sort`, conceptTag: `u2_l_blends`,
+        emoji: `💨`,
+        instruction: `辨識 L Blends：單字 blow 的開頭混音是哪一組？`,
+        stem: `blow`,
+        speech: `blow`,
+        options: [`bl-`, `pl-`, `fl-`, `cl-`],
+        answer: `bl-`,
+        coachTip: `b + l 合起來唸出 [bl] 的混音，代表字是 blow（吹）。`,
+        wrongVsRight: [`❌ p-l`, `✅ bl- (blow)`],
+        clue: `看清楚前兩個字母是 b 和 l 喔！`
+      },
+      {
+        id: `u2_p2`, unit: `U2`, domain: `Phonics`, type: `phonics_sort`, conceptTag: `u2_l_blends`,
+        emoji: `🩴`,
+        instruction: `辨識 L Blends：slippers（拖鞋）的開頭子音群是哪一組？`,
+        stem: `slippers`,
+        speech: `slippers`,
+        options: [`sl-`, `gl-`, `bl-`, `pl-`],
+        answer: `sl-`,
+        coachTip: `s + l 混音唸作 [sl]，代表字有 slippers（拖鞋）。`,
+        wrongVsRight: [`❌ gl-`, `✅ sl- (slippers)`],
+        clue: `開頭發出輕輕的 s 氣音再滑入 l！`
+      },
+      {
+        id: `u2_p3`, unit: `U2`, domain: `Phonics`, type: `mcq`, conceptTag: `u2_l_blends`,
+        emoji: `🧤`,
+        instruction: `選出開頭是 gl- 混音的單字：`,
+        stem: `Which word starts with gl-?`,
+        speech: `gloves`,
+        options: [`gloves`, `clown`, `flag`, `plate`],
+        answer: `gloves`,
+        coachTip: `gloves（手套）以 gl- 開頭；clown 是 cl-、flag 是 fl-、plate 是 pl-。`,
+        wrongVsRight: [`❌ clown (cl-)`, `✅ gloves (gl-)`],
+        clue: `看圖案 🧤 手套，它的英文開頭就是 gl-！`
+      },
+      {
+        id: `u2_p4`, unit: `U2`, domain: `Phonics`, type: `mcq`, conceptTag: `u2_l_blends`,
+        emoji: `🤡`,
+        instruction: `選出開頭是 cl- 混音的單字：`,
+        stem: `Which word starts with cl-?`,
+        speech: `clown`,
+        options: [`clown`, `blow`, `slippers`, `gloves`],
+        answer: `clown`,
+        coachTip: `clown（小丑）開頭是 c + l 發出 [kl] 的混音，記得 c 和 l 要順暢連唸！`,
+        wrongVsRight: [`❌ gloves (gl-)`, `✅ clown (cl-)`],
+        clue: `小丑的英文單字就是以 cl- 開頭喔！`
+      },
+      {
+        id: `u2_p5`, unit: `U2`, domain: `Phonics`, type: `phonics_sort`, conceptTag: `u2_l_blends`,
+        emoji: `🍽️`,
+        instruction: `辨識 L Blends：plate（盤子）的開頭子音群是哪一組？`,
+        stem: `plate`,
+        speech: `plate`,
+        options: [`pl-`, `bl-`, `fl-`, `gl-`],
+        answer: `pl-`,
+        coachTip: `p + l 混音唸作 [pl]，代表字是 plate（盤子）。`,
+        wrongVsRight: [`❌ bl-`, `✅ pl- (plate)`],
+        clue: `唸起來開頭有輕聲爆破音 p 再接到 l！`
+      },
+
+      /* ---------------- UNIT 3 (16) ---------------- */
+      {
+        id: `u3_v1`, unit: `U3`, domain: `Vocab`, type: `mcq`, conceptTag: `u3_dative_irregular`,
+        emoji: `⌚`,
+        instruction: `選出「給」正確的不規則過去式動詞：`,
+        stem: `My grandmother ____ me a cool watch for my birthday.`,
+        speech: `My grandmother gave me a cool watch for my birthday.`,
+        options: [`gave`, `give`, `gived`, `giving`],
+        answer: `gave`,
+        coachTip: `give（給）的不規則過去式是 gave（i 變成 a），不能寫 gived！`,
+        wrongVsRight: [`❌ gived`, `✅ gave`],
+        clue: `for my birthday 指上次生日發生的事，要用 give 的過去式！`
+      },
+      {
+        id: `u3_v2`, unit: `U3`, domain: `Vocab`, type: `mcq`, conceptTag: `u3_dative_irregular`,
+        emoji: `🛍️`,
+        instruction: `選出「買」正確的過去式動詞：`,
+        stem: `Uncle Tom ____ a new watch at the store yesterday.`,
+        speech: `Uncle Tom bought a new watch at the store yesterday.`,
+        options: [`bought`, `buy`, `buyed`, `buys`],
+        answer: `bought`,
+        coachTip: `buy（買）的不規則過去式是 bought，拼字較特別，多唸幾次 b-o-u-g-h-t！`,
+        wrongVsRight: [`❌ buyed`, `✅ bought`],
+        clue: `yesterday 是昨天，buy 的過去式是 b 開頭、ght 結尾！`
+      },
+      {
+        id: `u3_v3`, unit: `U3`, domain: `Vocab`, type: `mcq`, conceptTag: `u3_dative_irregular`,
+        emoji: `💌`,
+        instruction: `選出「寄送」正確的過去式動詞：`,
+        stem: `I ____ a thank-you card to my teacher last week.`,
+        speech: `I sent a thank-you card to my teacher last week.`,
+        options: [`sent`, `send`, `sended`, `sending`],
+        answer: `sent`,
+        coachTip: `send（寄）的過去式把字尾 d 改成 t，變成 sent！`,
+        wrongVsRight: [`❌ sended`, `✅ sent`],
+        clue: `last week 是上週，send 最後一個字母變成 t！`
+      },
+      {
+        id: `u3_v4`, unit: `U3`, domain: `Vocab`, type: `mcq`, conceptTag: `u3_dative_irregular`,
+        emoji: `✉️`,
+        instruction: `選出「寫」正確的過去式動詞：`,
+        stem: `Henry ____ a long letter to his friend in Japan.`,
+        speech: `Henry wrote a long letter to his friend in Japan.`,
+        options: [`wrote`, `write`, `writed`, `writes`],
+        answer: `wrote`,
+        coachTip: `write（寫）的過去式是 wrote（i 變成 o），字首 w 不發音！`,
+        wrongVsRight: [`❌ writed`, `✅ wrote`],
+        clue: `write 的過去式把中間的 i 改成 o！`
+      },
+      {
+        id: `u3_v5`, unit: `U3`, domain: `Vocab`, type: `mcq`, conceptTag: `u3_dative_irregular`,
+        emoji: `🍪`,
+        instruction: `選出「做餅乾」正確的過去式動詞：`,
+        stem: `Mom ____ chocolate cookies for the class party last Friday.`,
+        speech: `Mom made chocolate cookies for the class party last Friday.`,
+        options: [`made`, `make`, `maked`, `makes`],
+        answer: `made`,
+        coachTip: `make（製作）的過去式把 k 換成 d，變成 made！`,
+        wrongVsRight: [`❌ maked`, `✅ made`],
+        clue: `last Friday 是過去時間，make 變成 m_d_！`
+      },
+      {
+        id: `u3_v6`, unit: `U3`, domain: `Vocab`, type: `mcq`, conceptTag: `u3_dative_irregular`,
+        emoji: `📖`,
+        instruction: `選出「讀故事」的過去式拼寫（提示：拼法不變，但發音唸作 [rɛd] 像 red）：`,
+        stem: `Last night, Dad ____ two funny stories to my little brother.`,
+        speech: `Last night, Dad read two funny stories to my little brother.`,
+        options: [`read`, `red`, `readed`, `reads`],
+        answer: `read`,
+        coachTip: `大魔王考點！read 的過去式拼寫跟原形一模一樣都是 r-e-a-d，只是讀音要唸成紅色 red 的音 [rɛd]！`,
+        wrongVsRight: [`❌ 拼成 red 或 readed`, `✅ 拼作 read，唸成 [rɛd]`],
+        clue: `拼字不要改成顏色的 red 喔，還是原本的 4 個字母！`
+      },
+      {
+        id: `u3_g1`, unit: `U3`, domain: `Grammar`, type: `mcq`, conceptTag: `u3_object_pronoun`,
+        emoji: `👩‍🎓`,
+        instruction: `選出正確的受格代名詞代替 Mary：`,
+        stem: `A: Did you write Mary a letter? B: Yes, I did. I wrote ____ a letter.`,
+        speech: `Did you write Mary a letter? Yes, I did. I wrote her a letter.`,
+        options: [`her`, `she`, `him`, `he`],
+        answer: `her`,
+        coachTip: `Mary 是女生，放在動詞 wrote 後面當「對象（受詞）」時，要用受格代名詞 her！`,
+        wrongVsRight: [`❌ I wrote she a letter`, `✅ I wrote her a letter`],
+        clue: `she 放在動詞後面要變成哪個字？`
+      },
+      {
+        id: `u3_g2`, unit: `U3`, domain: `Grammar`, type: `debug`, conceptTag: `u3_object_pronoun`,
+        emoji: `🕵️`,
+        instruction: `找出對話裡代名詞格位錯誤的片段並修正：`,
+        stem: `Who wrote you the letter? Henry did. He wrote I the letter.`,
+        speech: `Who wrote you the letter? Henry did. He wrote me the letter.`,
+        segments: [`Who wrote`, `you the letter?`, `Henry did.`, `He wrote I the letter.`],
+        bugIndex: 3,
+        fixOptions: [`He wrote me the letter.`, `He wrote my the letter.`, `He wrote him the letter.`],
+        correctFix: `He wrote me the letter.`,
+        coachTip: `動詞 wrote 後面的對象「我」要用受格 me，不能用主格 I！`,
+        wrongVsRight: [`❌ He wrote I`, `✅ He wrote me`],
+        clue: `對方問 you（你），回答時要換成「寫給我（me）」！`
+      },
+      {
+        id: `u3_g3`, unit: `U3`, domain: `Grammar`, type: `scramble`, conceptTag: `u3_object_pronoun`,
+        emoji: `🧩`,
+        instruction: `重組英文問句「你有寄給他一張生日卡嗎？」：`,
+        stem: `重組授與動詞過去式問句`,
+        speech: `Did you send him a birthday card?`,
+        tokens: [`Did`, `you`, `send`, `him`, `a`, `birthday`, `card?`],
+        coachTip: `Did you + 原形動詞 send + 對象 him + 物品 a birthday card? 記住「先人後物」的順序！`,
+        wrongVsRight: [`❌ Did you sent him...?`, `✅ Did you send him a birthday card?`],
+        clue: `Did 後面接原形動詞 send，對象 him 放在物品前面！`
+      },
+      {
+        id: `u3_g4`, unit: `U3`, domain: `Grammar`, type: `mcq`, conceptTag: `u3_object_pronoun`,
+        emoji: `❓`,
+        instruction: `依回答選出正確的疑問詞：`,
+        stem: `A: ____ gave you the watch? B: My grandmother did.`,
+        speech: `Who gave you the watch? My grandmother did.`,
+        options: [`Who`, `What`, `When`, `Did`],
+        answer: `Who`,
+        coachTip: `回答是「My grandmother did.（我奶奶給的）」，代表是在問「誰」，所以用 Who 提問，後面直接接過去式 gave！`,
+        wrongVsRight: [`❌ What gave you...?`, `✅ Who gave you...?`],
+        clue: `回答的是「人物」，應該用問「誰」的疑問詞喔！`
+      },
+      {
+        id: `u3_g5`, unit: `U3`, domain: `Grammar`, type: `debug`, conceptTag: `u3_dative_irregular`,
+        emoji: `🎁`,
+        instruction: `找出句子裡動詞時態用錯的片段並修正：`,
+        stem: `Did you gave your sister a gift?`,
+        speech: `Did you give your sister a gift?`,
+        segments: [`Did you`, `gave`, `your sister`, `a gift?`],
+        bugIndex: 1,
+        fixOptions: [`give`, `gives`, `giving`],
+        correctFix: `give`,
+        coachTip: `Did 已經幫忙表示過去了，所以後面的 gave 要改回原形動詞 give！`,
+        wrongVsRight: [`❌ Did you gave...?`, `✅ Did you give...?`],
+        clue: `看到句首是 Did，後面的動詞要恢復原形喔！`
+      },
+      {
+        id: `u3_p1`, unit: `U3`, domain: `Phonics`, type: `phonics_sort`, conceptTag: `u3_r_blends`,
+        emoji: `👑`,
+        instruction: `辨識 R Blends：crown（皇冠）的開頭混音是哪一組？`,
+        stem: `crown`,
+        speech: `crown`,
+        options: [`cr-`, `gr-`, `tr-`, `dr-`],
+        answer: `cr-`,
+        coachTip: `c + r 混音唸作 [kr]，代表字有 crown（皇冠）、cream、cry。`,
+        wrongVsRight: [`❌ c-r 分開唸`, `✅ cr- 連音 (crown)`],
+        clue: `皇冠的開頭字母是 c 跟 r 喔！`
+      },
+      {
+        id: `u3_p2`, unit: `U3`, domain: `Phonics`, type: `phonics_sort`, conceptTag: `u3_r_blends`,
+        emoji: `👗`,
+        instruction: `辨識 R Blends：dress（洋裝）的開頭混音是哪一組？`,
+        stem: `dress`,
+        speech: `dress`,
+        options: [`dr-`, `br-`, `pr-`, `fr-`],
+        answer: `dr-`,
+        coachTip: `d + r 混音唸起來很像中文「ㄓㄨ」的音，代表字有 dress、drive、dream。`,
+        wrongVsRight: [`❌ br-`, `✅ dr- (dress)`],
+        clue: `dress 開頭是 d 和 r 的混合音！`
+      },
+      {
+        id: `u3_p3`, unit: `U3`, domain: `Phonics`, type: `mcq`, conceptTag: `u3_r_blends`,
+        emoji: `🤴`,
+        instruction: `選出開頭屬於 pr- 混音的單字（提示：王子）：`,
+        stem: `Which word starts with pr-?`,
+        speech: `prince`,
+        options: [`prince`, `bride`, `trunk`, `green`],
+        answer: `prince`,
+        coachTip: `prince（王子）開頭是 p + r；bride 是 br-（新娘）、trunk 是 tr-、green 是 gr-。`,
+        wrongVsRight: [`❌ bride (br-)`, `✅ prince (pr-)`],
+        clue: `看看圖案 🤴 王子的英文單字！`
+      },
+      {
+        id: `u3_p4`, unit: `U3`, domain: `Phonics`, type: `mcq`, conceptTag: `u3_r_blends`,
+        emoji: `❄️`,
+        instruction: `選出開頭屬於 fr- 混音的單字（提示：冰凍的）：`,
+        stem: `Which word starts with fr-?`,
+        speech: `frozen`,
+        options: [`frozen`, `green`, `bride`, `trunk`],
+        answer: `frozen`,
+        coachTip: `f + r 混音唸作 [fr]，代表字有 frozen（冰凍的）、fresh、free。`,
+        wrongVsRight: [`❌ green (gr-)`, `✅ frozen (fr-)`],
+        clue: `開頭發出輕咬下唇的 f 氣音再捲入 r！`
+      },
+      {
+        id: `u3_p5`, unit: `U3`, domain: `Phonics`, type: `phonics_sort`, conceptTag: `u3_r_blends`,
+        emoji: `🌳`,
+        instruction: `辨識 R Blends：trunk（樹幹）的開頭混音是哪一組？`,
+        stem: `trunk`,
+        speech: `trunk`,
+        options: [`tr-`, `dr-`, `cr-`, `br-`],
+        answer: `tr-`,
+        coachTip: `t + r 混音唸起來像「ㄔㄨ」的音，代表字有 trunk、train、tree。`,
+        wrongVsRight: [`❌ dr-`, `✅ tr- (trunk)`],
+        clue: `trunk 和 tree 一樣都是 tr- 開頭喔！`
+      },
+
+      /* ---------------- UNIT 4 (16) ---------------- */
+      {
+        id: `u4_v1`, unit: `U4`, domain: `Vocab`, type: `mcq`, conceptTag: `u4_months_in`,
+        emoji: `🗓️`,
+        instruction: `選出「二月」正確的英文拼寫：`,
+        stem: `Chinese New Year is sometimes in ____ (二月).`,
+        speech: `February`,
+        options: [`February`, `Febuary`, `Febrary`, `January`],
+        answer: `February`,
+        coachTip: `二月是最容易少寫一個字母的單字！記得裡面有兩個 r：Feb-ru-ary！`,
+        wrongVsRight: [`❌ Febuary (漏了第一個 r)`, `✅ February`],
+        clue: `仔細數數看：Feb-ru-ary 中間有個 ru！`
+      },
+      {
+        id: `u4_v2`, unit: `U4`, domain: `Vocab`, type: `mcq`, conceptTag: `u4_months_in`,
+        emoji: `🎃`,
+        instruction: `依月份順序選出「十月」（September 的下一個月）：`,
+        stem: `September → ____ → November`,
+        speech: `October`,
+        options: [`October`, `August`, `December`, `April`],
+        answer: `October`,
+        coachTip: `九月是 September，十月是 October，十一月是 November！`,
+        wrongVsRight: [`❌ August (八月)`, `✅ October (十月)`],
+        clue: `萬聖節（Halloween）也在這個月份喔！`
+      },
+      {
+        id: `u4_v3`, unit: `U4`, domain: `Vocab`, type: `mcq`, conceptTag: `u4_months_in`,
+        emoji: `💐`,
+        instruction: `依節慶選出正確的月份：`,
+        stem: `Mother's Day is in ____.`,
+        speech: `Mother's Day is in May.`,
+        options: [`May`, `March`, `June`, `April`],
+        answer: `May`,
+        coachTip: `母親節（Mother's Day）在每年五月 May！`,
+        wrongVsRight: [`❌ March (三月)`, `✅ May (五月)`],
+        clue: `三個字母短短的，就是五月！`
+      },
+      {
+        id: `u4_v4`, unit: `U4`, domain: `Vocab`, type: `mcq`, conceptTag: `u4_months_in`,
+        emoji: `🎄`,
+        instruction: `依節慶選出正確的月份：`,
+        stem: `Christmas is in ____.`,
+        speech: `Christmas is in December.`,
+        options: [`December`, `November`, `October`, `January`],
+        answer: `December`,
+        coachTip: `聖誕節（Christmas）在一年最後一個月：十二月 December！`,
+        wrongVsRight: [`❌ November (十一月)`, `✅ December (十二月)`],
+        clue: `一年的第 12 個月是 D 開頭的月份！`
+      },
+      {
+        id: `u4_v5`, unit: `U4`, domain: `Vocab`, type: `mcq`, conceptTag: `u4_months_in`,
+        emoji: `🦃`,
+        instruction: `選出緊接在十月後面的「十一月」：`,
+        stem: `Thanksgiving is in ____ (十一月).`,
+        speech: `Thanksgiving is in November.`,
+        options: [`November`, `September`, `December`, `August`],
+        answer: `November`,
+        coachTip: `十一月是 November，感恩節（Thanksgiving）就在十一月喔！`,
+        wrongVsRight: [`❌ September (九月)`, `✅ November (十一月)`],
+        clue: `N 開頭的月份就是十一月！`
+      },
+      {
+        id: `u4_v6`, unit: `U4`, domain: `Vocab`, type: `mcq`, conceptTag: `u4_months_in`,
+        emoji: `📆`,
+        instruction: `選出「月 / 月份」的正確英文單字：`,
+        stem: `There are twelve ____s in a year. (一年有十二個「月」)`,
+        speech: `month`,
+        options: [`month`, `mouth`, `Monday`, `match`],
+        answer: `month`,
+        coachTip: `month 是「月」，跟 mouth（嘴巴）只差一個字母（n vs u），要分清楚喔！`,
+        wrongVsRight: [`❌ mouth (嘴巴)`, `✅ month (月份)`],
+        clue: `中間字母是 n 不是 u 喔！`
+      },
+      {
+        id: `u4_g1`, unit: `U4`, domain: `Grammar`, type: `debug`, conceptTag: `u4_months_in`,
+        emoji: `🏮`,
+        instruction: `找出句子裡「介系詞用錯」的片段並修正：`,
+        stem: `Is Chinese New Year on January?`,
+        speech: `Is Chinese New Year in January?`,
+        segments: [`Is`, `Chinese New Year`, `on`, `January?`],
+        bugIndex: 2,
+        fixOptions: [`in`, `at`, `for`],
+        correctFix: `in`,
+        coachTip: `搭配「月份」（如 January, November）時，前面要用介系詞 in，不能用 on！`,
+        wrongVsRight: [`❌ on January`, `✅ in January`],
+        clue: `「在幾月」要使用哪一個介系詞？`
+      },
+      {
+        id: `u4_g2`, unit: `U4`, domain: `Grammar`, type: `mcq`, conceptTag: `u4_possessive_birthday`,
+        emoji: `🎂`,
+        instruction: `選出正確的所有格代名詞：`,
+        stem: `A: When is ____ birthday? B: My birthday is in November.`,
+        speech: `When is your birthday? My birthday is in November.`,
+        options: [`your`, `you`, `yours`, `me`],
+        answer: `your`,
+        coachTip: `birthday（生日）是名詞，前面要搭配所有格「你的」your，回答時才會換成「我的」My！`,
+        wrongVsRight: [`❌ When is you birthday?`, `✅ When is your birthday?`],
+        clue: `想一想「你的」怎麼拼：you → ____。`
+      },
+      {
+        id: `u4_g3`, unit: `U4`, domain: `Grammar`, type: `debug`, conceptTag: `u4_possessive_birthday`,
+        emoji: `🕵️`,
+        instruction: `找出句子裡「人名所有格遺漏」的片段並修正：`,
+        stem: `When is Leo birthday? It's in July.`,
+        speech: `When is Leo's birthday? It's in July.`,
+        segments: [`When is`, `Leo`, `birthday?`, `It's in July.`],
+        bugIndex: 1,
+        fixOptions: [`Leo's`, `Leos`, `his Leo`],
+        correctFix: `Leo's`,
+        coachTip: `人名表示「……的」，要在人名後面加上 's，所以「Leo 的生日」要寫成 Leo's birthday！`,
+        wrongVsRight: [`❌ Leo birthday`, `✅ Leo's birthday`],
+        clue: `人名要表示「的」的時候，後面少了一個符號和 s 喔！`
+      },
+      {
+        id: `u4_g4`, unit: `U4`, domain: `Grammar`, type: `scramble`, conceptTag: `u4_possessive_birthday`,
+        emoji: `🧩`,
+        instruction: `點擊積木排成問句「你姊姊的生日是什麼時候？」：`,
+        stem: `重組生日月份問句`,
+        speech: `When is your sister's birthday?`,
+        tokens: [`When`, `is`, `your`, `sister's`, `birthday?`],
+        coachTip: `問什麼時候用 When is...，再加上「你姊姊的」your sister's + birthday?`,
+        wrongVsRight: [`❌ When your sister's birthday is?`, `✅ When is your sister's birthday?`],
+        clue: `疑問詞 When 後面要接 be 動詞 is 喔！`
+      },
+      {
+        id: `u4_g5`, unit: `U4`, domain: `Grammar`, type: `mcq`, conceptTag: `u4_months_in`,
+        emoji: `🥮`,
+        instruction: `選出拼寫與介系詞都完全正確的否定回答：`,
+        stem: `A: Is Moon Festival in August? B: No, it isn't. ____`,
+        speech: `Is Moon Festival in August? No, it isn't. It's in September.`,
+        options: [
+          `It's in September.`,
+          `It's on September.`,
+          `Yes, it is.`,
+          `It's in september.`
+        ],
+        answer: `It's in September.`,
+        coachTip: `回答「在九月」有兩個重點：1. 介系詞用 in；2. 月份首字母 S 一定要大寫（September）！`,
+        wrongVsRight: [`❌ on September / september`, `✅ in September`],
+        clue: `檢查兩個陷阱：介系詞要用 in，而且月份第一個字要大寫！`
+      },
+      {
+        id: `u4_p1`, unit: `U4`, domain: `Phonics`, type: `phonics_sort`, conceptTag: `u4_s_blends`,
+        emoji: `🕷️`,
+        instruction: `辨識 S Blends：spider（蜘蛛）的開頭子音群是哪一組？`,
+        stem: `spider`,
+        speech: `spider`,
+        options: [`sp-`, `st-`, `sm-`, `sn-`],
+        answer: `sp-`,
+        coachTip: `s + p 混音唸作 [sp]，代表字有 spider（蜘蛛）、speed。`,
+        wrongVsRight: [`❌ st-`, `✅ sp- (spider)`],
+        clue: `spider 的前兩個字母是 s 和 p！`
+      },
+      {
+        id: `u4_p2`, unit: `U4`, domain: `Phonics`, type: `phonics_sort`, conceptTag: `u4_s_blends`,
+        emoji: `🐌`,
+        instruction: `辨識 S Blends：snail（蝸牛）的開頭子音群是哪一組？`,
+        stem: `snail`,
+        speech: `snail`,
+        options: [`sn-`, `sm-`, `sw-`, `sk-`],
+        answer: `sn-`,
+        coachTip: `s + n 混音唸作 [sn]，代表字有 snail（蝸牛）、snow、snack。`,
+        wrongVsRight: [`❌ sm-`, `✅ sn- (snail)`],
+        clue: `先出 s 氣音，接著鼻音 n，拼成 sn-！`
+      },
+      {
+        id: `u4_p3`, unit: `U4`, domain: `Phonics`, type: `mcq`, conceptTag: `u4_s_blends`,
+        emoji: `🛝`,
+        instruction: `選出開頭屬於 sw- 混音的單字（提示：盪鞦韆）：`,
+        stem: `Which word starts with sw-?`,
+        speech: `swing`,
+        options: [`swing`, `skirt`, `scarf`, `stone`],
+        answer: `swing`,
+        coachTip: `s + w 混音唸作 [sw]，代表字有 swing（盪鞦韆）、swan（天鵝）。`,
+        wrongVsRight: [`❌ skirt (sk-)`, `✅ swing (sw-)`],
+        clue: `開頭有嘴巴圓圓的 w 滑音喔！`
+      },
+      {
+        id: `u4_p4`, unit: `U4`, domain: `Phonics`, type: `mcq`, conceptTag: `u4_s_blends`,
+        emoji: `👗`,
+        instruction: `選出開頭是 sk- 混音的單字（注意區分 sc- 與 sk-）：`,
+        stem: `Which word starts with sk-?`,
+        speech: `skirt`,
+        options: [`skirt`, `scarf`, `small`, `stone`],
+        answer: `skirt`,
+        coachTip: `skirt（短裙）和 skin 是 sk- 開頭；scarf（圍巾）和 scale 則是 sc- 開頭喔！`,
+        wrongVsRight: [`❌ scarf (sc-)`, `✅ skirt (sk-)`],
+        clue: `短裙的英文單字拼作 sk- 開頭！`
+      },
+      {
+        id: `u4_p5`, unit: `U4`, domain: `Phonics`, type: `phonics_sort`, conceptTag: `u4_s_blends`,
+        emoji: `🐜`,
+        instruction: `辨識 S Blends：small（小小的）的開頭混音是哪一組？`,
+        stem: `small`,
+        speech: `small`,
+        options: [`sm-`, `sn-`, `sp-`, `st-`],
+        answer: `sm-`,
+        coachTip: `s + m 混音唸作 [sm]，代表字有 small、smell、smart。`,
+        wrongVsRight: [`❌ sn-`, `✅ sm- (small)`],
+        clue: `發出 s 後把雙唇閉起來唸 m！`
+      },
+
+      /* ---------------- REVIEW 1 & REVIEW 2 EXTRA SYNTHESIS (8) ---------------- */
+      {
+        id: `r1_g1`, unit: `R1`, domain: `Grammar`, type: `mcq`, conceptTag: `u1_did_base_verb`,
+        emoji: `🏁`,
+        instruction: `Review 1 綜合應用：選出時態與語意都正確的回應：`,
+        stem: `A: Did you run in a relay race? B: No, I didn't. I ____ my grandparents.`,
+        speech: `Did you run in a relay race? No, I didn't. I visited my grandparents.`,
+        options: [`visited`, `visit`, `won`, `ran`],
+        answer: `visited`,
+        coachTip: `注意第二句是過去發生的肯定句（沒有 didn't），所以動作要寫過去式 visited！`,
+        wrongVsRight: [`❌ I visit my grandparents`, `✅ I visited my grandparents`],
+        clue: `第二句說明昨天做了另一件事，動詞要用過去式喔！`
+      },
+      {
+        id: `r1_v1`, unit: `R1`, domain: `Vocab`, type: `scramble`, conceptTag: `u2_irregular_past`,
+        emoji: `📸`,
+        instruction: `Review 1 綜合組句：「我拍了照片，還烤了一個蛋糕。」：`,
+        stem: `結合 U1 與 U2 的過去式動詞`,
+        speech: `I took pictures and baked a cake.`,
+        tokens: [`I`, `took`, `pictures`, `and`, `baked`, `a`, `cake.`],
+        coachTip: `這裡同時用到 U2 不規則過去式 took（拍照）和 U1 規則過去式 baked（烤蛋糕）！`,
+        wrongVsRight: [`❌ I take pictures and bake...`, `✅ I took pictures and baked a cake.`],
+        clue: `先把「我拍了照片」排好，再用 and 連接「烤了一個蛋糕」！`
+      },
+      {
+        id: `r1_p1`, unit: `R1`, domain: `Phonics`, type: `phonics_sort`, conceptTag: `u1_ed_sound`,
+        emoji: `📣`,
+        instruction: `Review 1 發音整合：cheered（歡呼）的字尾 -ed 屬於哪一種聲音？`,
+        stem: `cheered`,
+        speech: `cheered`,
+        options: [`[t] (像 cooked)`, `[d] (像 played)`, `[ɪd] (像 shouted)`],
+        answer: `[d] (像 played)`,
+        coachTip: `cheer 尾音 r 是有聲子音，加上 -ed 會順著發成有聲的 [d]！`,
+        wrongVsRight: [`❌ cheered 唸 [ɪd]`, `✅ cheered 字尾唸 [d]`],
+        clue: `只有字尾是 t 或 d 才會唸 [ɪd] 喔！`
+      },
+      {
+        id: `r1_p2`, unit: `R1`, domain: `Phonics`, type: `mcq`, conceptTag: `u2_l_blends`,
+        emoji: `🚩`,
+        instruction: `Review 1 混音辨識：選出開頭有 L Blend 子音群的單字：`,
+        stem: `Which word has an L Blend at the beginning?`,
+        speech: `flag`,
+        options: [`flag`, `cake`, `farm`, `race`],
+        answer: `flag`,
+        coachTip: `flag 開頭有 fl- 子音群（f + l），其他三個字開頭都沒有搭配 l！`,
+        wrongVsRight: [`❌ farm (f + a)`, `✅ flag (fl-)`],
+        clue: `找找看哪一個單字的第二個字母是 l！`
+      },
+      {
+        id: `r2_v1`, unit: `R2`, domain: `Vocab`, type: `mcq`, conceptTag: `u3_dative_irregular`,
+        emoji: `📚`,
+        instruction: `Review 2 綜合應用：選出正確的授與動詞過去式：`,
+        stem: `My birthday was in April. Mom ____ me a storybook.`,
+        speech: `My birthday was in April. Mom bought me a storybook.`,
+        options: [`bought`, `buy`, `write`, `send`],
+        answer: `bought`,
+        coachTip: `was 表示生日已經過去了，所以「買給我」要用過去式 bought！`,
+        wrongVsRight: [`❌ Mom buy me`, `✅ Mom bought me`],
+        clue: `四個選項中只有一個是過去式喔！`
+      },
+      {
+        id: `r2_g1`, unit: `R2`, domain: `Grammar`, type: `scramble`, conceptTag: `u4_possessive_birthday`,
+        emoji: `🎀`,
+        instruction: `Review 2 綜合組句：「他在五月送了她一份禮物。」：`,
+        stem: `結合 U3 受格代名詞與 U4 月份介系詞`,
+        speech: `He gave her a gift in May.`,
+        tokens: [`He`, `gave`, `her`, `a`, `gift`, `in`, `May.`],
+        coachTip: `動詞 gave 後面先接對象 her（受格），再接物品 a gift，最後是月份 in May.！`,
+        wrongVsRight: [`❌ gave she a gift on May`, `✅ He gave her a gift in May.`],
+        clue: `記住「先人 (her) 後物 (a gift)」，月份前面用 in！`
+      },
+      {
+        id: `r2_p1`, unit: `R2`, domain: `Phonics`, type: `mcq`, conceptTag: `u3_r_blends`,
+        emoji: `👰`,
+        instruction: `Review 2 混音辨識：選出屬於 R Blend (br-) 開頭的單字：`,
+        stem: `Which word starts with an R Blend (br-)?`,
+        speech: `bride`,
+        options: [`bride`, `spider`, `scarf`, `swing`],
+        answer: `bride`,
+        coachTip: `bride（新娘）是 b + r 的 R Blend；spider、scarf、swing 全都是 S Blends！`,
+        wrongVsRight: [`❌ spider (S Blend)`, `✅ bride (R Blend)`],
+        clue: `找找看哪一個單字不是 s 開頭，而是 br-！`
+      },
+      {
+        id: `r2_p2`, unit: `R2`, domain: `Phonics`, type: `phonics_sort`, conceptTag: `u4_s_blends`,
+        emoji: `🪨`,
+        instruction: `Review 2 混音辨識：stone（石頭）的開頭是哪一組 S Blend？`,
+        stem: `stone`,
+        speech: `stone`,
+        options: [`st-`, `sp-`, `sn-`, `sm-`],
+        answer: `st-`,
+        coachTip: `s + t 混音唸作 [st]，代表字有 stone（石頭）、step、star。`,
+        wrongVsRight: [`❌ sp-`, `✅ st- (stone)`],
+        clue: `stone 的前兩個字母就是 s 跟 t！`
+      }
+    ];
+
+    /* ==========================================================
+       3. APP STATE & PERSISTENCE (notebookAppApi + safe fallback)
+       ========================================================== */
+    let appPersistentState = {
+      nickname: ``,
+      unitStars: {}
+    };
+
+    let session = null;
+    let currentVoices = [];
+
+    function initSpeech() {
+      if (!(`speechSynthesis` in window)) {
+        const btn = document.getElementById(`btn-speak`);
+        if (btn) btn.style.display = `none`;
+        return;
+      }
+      const loadVoices = function () {
+        currentVoices = window.speechSynthesis.getVoices() || [];
+      };
+      loadVoices();
+      if (window.speechSynthesis.onvoiceschanged !== undefined) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+      }
+    }
+
+    function stopSpeech() {
+      if (`speechSynthesis` in window) {
+        try {
+          window.speechSynthesis.cancel();
+        } catch (e) {}
+      }
+    }
+
+    function speakText(text) {
+      if (!(`speechSynthesis` in window) || !text) return;
+      stopSpeech();
+      try {
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = `en-US`;
+        utter.rate = 0.88;
+        if (!currentVoices.length) {
+          currentVoices = window.speechSynthesis.getVoices() || [];
+        }
+        const enUsVoice = currentVoices.find(function (v) { return v.lang === `en-US`; }) ||
+                          currentVoices.find(function (v) { return v.lang && v.lang.indexOf(`en`) === 0; });
+        if (enUsVoice) utter.voice = enUsVoice;
+        window.speechSynthesis.speak(utter);
+      } catch (e) {}
+    }
+
+    function speakCurrentPrompt() {
+      if (!session || !session.questions[session.currentIndex]) return;
+      const q = session.questions[session.currentIndex];
+      speakText(q.speech || q.stem);
+    }
+
+    async function loadPersistentState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appPersistentState = {
+              nickname: typeof saved.nickname === `string` ? saved.nickname : ``,
+              unitStars: (saved.unitStars && typeof saved.unitStars === `object`) ? saved.unitStars : {}
+            };
+          }
+        } catch (e) {}
+      }
+      const nameInput = document.getElementById(`student-name`);
+      if (nameInput && appPersistentState.nickname) {
+        nameInput.value = appPersistentState.nickname;
+      }
+      renderHome();
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appPersistentState);
+        } catch (e) {}
+      }
+    }
+
+    function saveNickname(val) {
+      appPersistentState.nickname = String(val || ``).trim();
+      persistState();
+    }
+
+    function resetAllProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `再點一次確認清除`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `清除紀錄`;
+      appPersistentState.unitStars = {};
+      persistState();
+      renderHome();
+    }
+
+    /* ==========================================================
+       4. FISHER-YATES SHUFFLE & ADAPTIVE QUESTION SELECTION
+       ========================================================== */
+    function fisherYatesShuffle(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = copy[i];
+        copy[i] = copy[j];
+        copy[j] = tmp;
+      }
+      return copy;
+    }
+
+    function getPoolForUnit(unitId) {
+      if (unitId === `R1`) {
+        return QUESTION_BANK.filter(function (q) {
+          return q.unit === `U1` || q.unit === `U2` || q.unit === `R1`;
+        });
+      }
+      if (unitId === `R2`) {
+        return QUESTION_BANK.filter(function (q) {
+          return q.unit === `U3` || q.unit === `U4` || q.unit === `R2`;
+        });
+      }
+      if (unitId === `ALL`) {
+        return QUESTION_BANK.slice();
+      }
+      return QUESTION_BANK.filter(function (q) { return q.unit === unitId; });
+    }
+
+    function buildSessionQuestions(unitId) {
+      const pool = getPoolForUnit(unitId);
+      const vocabPool = fisherYatesShuffle(pool.filter(function (q) { return q.domain === `Vocab`; }));
+      const grammarPool = fisherYatesShuffle(pool.filter(function (q) { return q.domain === `Grammar`; }));
+      const phonicsPool = fisherYatesShuffle(pool.filter(function (q) { return q.domain === `Phonics`; }));
+
+      const chosen = [];
+      const pushIfAvailable = function (arr, count) {
+        for (let i = 0; i < count && i < arr.length; i++) {
+          chosen.push(arr[i]);
+        }
+      };
+
+      pushIfAvailable(vocabPool, 2);
+      pushIfAvailable(grammarPool, 2);
+      pushIfAvailable(phonicsPool, 2);
+
+      // Fill up to 6 if any domain had fewer than 2
+      if (chosen.length < 6) {
+        const usedIds = {};
+        chosen.forEach(function (item) { usedIds[item.id] = true; });
+        const leftover = fisherYatesShuffle(pool.filter(function (q) { return !usedIds[q.id]; }));
+        while (chosen.length < 6 && leftover.length > 0) {
+          chosen.push(leftover.shift());
+        }
+      }
+
+      return fisherYatesShuffle(chosen).map(cloneQuestionWithShuffledOptions);
+    }
+
+    function cloneQuestionWithShuffledOptions(q) {
+      const copy = Object.assign({}, q);
+      if (copy.options && Array.isArray(copy.options)) {
+        copy.options = fisherYatesShuffle(copy.options);
+      }
+      if (copy.fixOptions && Array.isArray(copy.fixOptions)) {
+        copy.fixOptions = fisherYatesShuffle(copy.fixOptions);
+      }
+      if (copy.tokens && Array.isArray(copy.tokens)) {
+        let shuffled = fisherYatesShuffle(copy.tokens);
+        if (shuffled.join(` `) === copy.tokens.join(` `) && copy.tokens.length > 1) {
+          shuffled = fisherYatesShuffle(copy.tokens);
+        }
+        copy.shuffledTokens = shuffled;
+      }
+      return copy;
+    }
+
+    function findRevengeQuestion(missedItems, usedIds) {
+      if (!missedItems.length) return null;
+      const scopePool = getPoolForUnit(session.unitId);
+
+      for (let i = 0; i < missedItems.length; i++) {
+        const targetTag = missedItems[i].conceptTag;
+        // Prefer same unit scope first, then fallback to whole bank with same conceptTag
+        let candidates = scopePool.filter(function (q) {
+          return q.conceptTag === targetTag && !usedIds[q.id];
+        });
+        if (!candidates.length) {
+          candidates = QUESTION_BANK.filter(function (q) {
+            return q.conceptTag === targetTag && !usedIds[q.id];
+          });
+        }
+        if (candidates.length) {
+          const picked = fisherYatesShuffle(candidates)[0];
+          const cloned = cloneQuestionWithShuffledOptions(picked);
+          cloned.isRevenge = true;
+          return cloned;
+        }
+      }
+      return null;
+    }
+
+    /* ==========================================================
+       5. NAVIGATION & HOME RENDERING
+       ========================================================== */
+    function switchScreen(screenId) {
+      stopSpeech();
+      document.body.classList.remove(`screenshot-mode`);
+      const screens = document.querySelectorAll(`.screen`);
+      screens.forEach(function (el) {
+        el.classList.toggle(`active`, el.id === screenId);
+      });
+      const homeNavBtn = document.getElementById(`btn-home-nav`);
+      if (homeNavBtn) {
+        homeNavBtn.style.display = screenId === `screen-home` ? `none` : `inline-flex`;
+        homeNavBtn.dataset.armed = `false`;
+        homeNavBtn.textContent = `🏠 選擇單元`;
+      }
+    }
+
+    function confirmReturnHome() {
+      const btn = document.getElementById(`btn-home-nav`);
+      const isGame = document.getElementById(`screen-game`) && document.getElementById(`screen-game`).classList.contains(`active`);
+      if (isGame && btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `再點一次回首頁`;
+        return;
+      }
+      goHome();
+    }
+
+    function goHome() {
+      renderHome();
+      switchScreen(`screen-home`);
+    }
+
+    function renderHome() {
+      const grid = document.getElementById(`unit-grid`);
+      if (!grid) return;
+
+      let totalStars = 0;
+      let clearedUnits = 0;
+      const html = UNITS.map(function (u) {
+        const bestStars = appPersistentState.unitStars[u.id] || 0;
+        if (bestStars > 0) {
+          totalStars += bestStars;
+          clearedUnits += 1;
+        }
+        const starText = bestStars > 0
+          ? `⭐`.repeat(bestStars) + `☆`.repeat(3 - bestStars)
+          : `尚未挑戰`;
+
+        return `
+          <button type="button" class="unit-card ${u.isMix ? `is-mix` : ``}" onclick="startUnit('${u.id}')">
+            <div class="unit-card-top">
+              <span class="unit-tag">${u.emoji} ${u.badge}</span>
+              <span class="unit-stars">${starText}</span>
+            </div>
+            <h3 class="unit-title-en">${u.titleEn}</h3>
+            <p class="unit-meta">${u.descZh}</p>
+          </button>
+        `;
+      }).join(``);
+
+      grid.innerHTML = html;
+
+      const summary = document.getElementById(`saved-progress-summary`);
+      const clearBtn = document.getElementById(`btn-clear-progress`);
+      if (summary) {
+        if (clearedUnits > 0) {
+          summary.textContent = `🌟 已完成 ${clearedUnits} 個關卡・累積 ${totalStars} 顆星`;
+        } else {
+          summary.textContent = `🌟 尚無通關紀錄，選一個單元開始冒險吧！`;
+        }
+      }
+      if (clearBtn) {
+        clearBtn.style.display = clearedUnits > 0 ? `inline-flex` : `none`;
+        clearBtn.dataset.armed = `false`;
+        clearBtn.textContent = `清除紀錄`;
+      }
+    }
+
+    /* ==========================================================
+       6. GAMEPLAY ENGINE
+       ========================================================== */
+    function startUnit(unitId) {
+      const unitObj = UNITS.find(function (u) { return u.id === unitId; }) || UNITS[0];
+      const questions = buildSessionQuestions(unitId);
+
+      session = {
+        unitId: unitObj.id,
+        unitObj: unitObj,
+        questions: questions,
+        currentIndex: 0,
+        results: [],
+        missedItems: [],
+        revengeInjected: false,
+        revengeCleared: null,
+        combo: 0,
+        maxCombo: 0,
+        currentHadMistake: false,
+        currentSolved: false,
+        scrambleSelected: [],
+        debugBugFound: false
+      };
+
+      switchScreen(`screen-game`);
+      renderCurrentQuestion();
+    }
+
+    function replayCurrentUnit() {
+      if (!session) {
+        goHome();
+        return;
+      }
+      startUnit(session.unitId);
+    }
+
+    function renderHUD() {
+      if (!session) return;
+      const total = session.questions.length;
+      const idx = session.currentIndex;
+
+      const unitLbl = document.getElementById(`hud-unit-label`);
+      const progText = document.getElementById(`hud-progress-text`);
+      const comboEl = document.getElementById(`hud-combo`);
+      const scoreEl = document.getElementById(`hud-score`);
+      const trackEl = document.getElementById(`node-track`);
+      const barEl = document.getElementById(`energy-bar-fill`);
+
+      if (unitLbl) unitLbl.textContent = `${session.unitObj.emoji} ${session.unitObj.badge}`;
+      if (progText) {
+        const curQ = session.questions[idx];
+        progText.textContent = curQ && curQ.isRevenge
+          ? `🔥 弱點復仇關 (第 ${idx + 1} / ${total} 題)`
+          : `第 ${idx + 1} / ${total} 題`;
+      }
+
+      if (comboEl) {
+        if (session.combo >= 2) {
+          comboEl.style.display = `inline-flex`;
+          comboEl.textContent = `🔥 ${session.combo} Combo!`;
+        } else {
+          comboEl.style.display = `none`;
+        }
+      }
+
+      const completedCount = session.results.length;
+      const pct = Math.round((completedCount / total) * 100);
+      if (scoreEl) scoreEl.textContent = `⚡ 能量 ${pct}%`;
+      if (barEl) barEl.style.width = `${pct}%`;
+
+      if (trackEl) {
+        trackEl.innerHTML = session.questions.map(function (q, i) {
+          let cls = `progress-node`;
+          let label = String(i + 1);
+          if (q.isRevenge) {
+            cls += ` is-revenge`;
+            label = `🔥`;
+          }
+          if (i === idx) {
+            cls += ` is-current`;
+          } else if (i < session.results.length) {
+            const res = session.results[i];
+            if (res.firstTryCorrect) {
+              cls += ` is-done`;
+              label = `✓`;
+            } else {
+              cls += ` is-corrected`;
+              label = `↺`;
+            }
+          }
+          return `<span class="${cls}" aria-label="第 ${i + 1} 題">${label}</span>`;
+        }).join(``);
+      }
+    }
+
+    function renderCurrentQuestion() {
+      if (!session) return;
+      stopSpeech();
+      const q = session.questions[session.currentIndex];
+      if (!q) {
+        finishSession();
+        return;
+      }
+
+      session.currentHadMistake = false;
+      session.currentSolved = false;
+      session.scrambleSelected = [];
+      session.debugBugFound = false;
+
+      renderHUD();
+
+      const revBanner = document.getElementById(`revenge-banner`);
+      if (revBanner) revBanner.style.display = q.isRevenge ? `flex` : `none`;
+
+      const domainPill = document.getElementById(`q-domain-pill`);
+      if (domainPill) {
+        const domainMap = {
+          Vocab: { label: `單字與動詞 (Vocab)`, cls: `is-vocab` },
+          Grammar: { label: `句型與文法 (Grammar)`, cls: `is-grammar` },
+          Phonics: { label: `自然發音 (Phonics)`, cls: `is-phonics` }
+        };
+        const dInfo = domainMap[q.domain] || domainMap.Vocab;
+        domainPill.textContent = dInfo.label;
+        domainPill.className = `domain-pill ${dInfo.cls}`;
+      }
+
+      const typePill = document.getElementById(`q-type-pill`);
+      if (typePill) {
+        const typeMap = {
+          mcq: `四選一快問快答`,
+          scramble: `句子積木重組`,
+          debug: `迷思除錯偵探`,
+          phonics_sort: `Phonics 發音分類配對`
+        };
+        typePill.textContent = typeMap[q.type] || `互動挑戰`;
+      }
+
+      const instr = document.getElementById(`q-instruction`);
+      const emoji = document.getElementById(`q-emoji`);
+      const stemEl = document.getElementById(`q-english`);
+      if (instr) instr.textContent = q.instruction;
+      if (emoji) emoji.textContent = q.emoji || `✨`;
+      if (stemEl) {
+        // Hide English sentence stem on scramble so student doesn't just copy it; show zh hint instead
+        if (q.type === `scramble`) {
+          stemEl.className = ``;
+          stemEl.style.fontWeight = `700`;
+          stemEl.textContent = q.stem;
+        } else {
+          stemEl.className = `q-english`;
+          stemEl.textContent = q.stem;
+        }
+      }
+
+      // Reset feedback box
+      const fb = document.getElementById(`feedback-box`);
+      const clue = document.getElementById(`clue-text`);
+      if (fb) fb.className = `feedback-box`;
+      if (clue) {
+        clue.className = `clue-text`;
+        clue.textContent = ``;
+      }
+
+      renderInteractionArea(q);
+    }
+
+    function renderInteractionArea(q) {
+      const area = document.getElementById(`interaction-area`);
+      if (!area) return;
+
+      if (q.type === `mcq` || q.type === `phonics_sort`) {
+        const letters = [`A`, `B`, `C`, `D`];
+        area.innerHTML = `
+          <div class="options-grid">
+            ${q.options.map(function (opt, idx) {
+              return `
+                <button type="button" class="option-btn" data-index="${idx}" onclick="handleChoiceClick(${idx})">
+                  <span class="option-letter">${letters[idx] || idx + 1}</span>
+                  <span class="option-text">${opt}</span>
+                </button>
+              `;
+            }).join(``)}
+          </div>
+        `;
+      } else if (q.type === `scramble`) {
+        renderScrambleUI(q, area);
+      } else if (q.type === `debug`) {
+        renderDebugUI(q, area);
+      }
+    }
+
+    /* --- Type 1 & 4: MCQ & Phonics Sort --- */
+    function handleChoiceClick(optIndex) {
+      if (!session || session.currentSolved) return;
+      const q = session.questions[session.currentIndex];
+      const chosen = q.options[optIndex];
+      const btns = document.querySelectorAll(`#interaction-area .option-btn`);
+
+      if (chosen === q.answer) {
+        btns.forEach(function (b, i) {
+          b.disabled = true;
+          if (i === optIndex) b.classList.add(`is-correct`);
+        });
+        markQuestionSuccess(q);
+      } else {
+        if (btns[optIndex]) {
+          btns[optIndex].classList.add(`is-wrong`);
+          btns[optIndex].disabled = true;
+        }
+        triggerMicroCoach(q);
+      }
+    }
+
+    /* --- Type 2: Scramble --- */
+    function renderScrambleUI(q, area) {
+      const trayHTML = session.scrambleSelected.length
+        ? session.scrambleSelected.map(function (tokenIdx, orderIdx) {
+            return `<button type="button" class="word-chip in-tray" onclick="removeScrambleToken(${orderIdx})">${q.shuffledTokens[tokenIdx]}</button>`;
+          }).join(``)
+        : `<span class="scramble-placeholder">點擊下方單字積木，依序放進這裡…</span>`;
+
+      const bankHTML = q.shuffledTokens.map(function (word, idx) {
+        const used = session.scrambleSelected.indexOf(idx) !== -1;
+        return `<button type="button" class="word-chip" ${used ? `disabled` : ``} onclick="addScrambleToken(${idx})">${word}</button>`;
+      }).join(``);
+
+      const allPlaced = session.scrambleSelected.length === q.shuffledTokens.length;
+
+      area.innerHTML = `
+        <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+          <div class="scramble-tray" aria-label="已排列的句子">${trayHTML}</div>
+          <div class="word-bank" aria-label="可選擇的單字積木">${bankHTML}</div>
+          <div class="scramble-controls">
+            <button type="button" class="btn btn-primary" ${allPlaced && !session.currentSolved ? `` : `disabled`} onclick="checkScrambleAnswer()">
+              ✓ 送出檢查
+            </button>
+            <button type="button" class="btn btn-secondary" ${session.currentSolved ? `disabled` : ``} onclick="clearScrambleTray()">
+              ↺ 全部重排
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function addScrambleToken(tokenIdx) {
+      if (!session || session.currentSolved) return;
+      const q = session.questions[session.currentIndex];
+      if (session.scrambleSelected.indexOf(tokenIdx) === -1) {
+        session.scrambleSelected.push(tokenIdx);
+        const area = document.getElementById(`interaction-area`);
+        if (area) renderScrambleUI(q, area);
+      }
+    }
+
+    function removeScrambleToken(orderIdx) {
+      if (!session || session.currentSolved) return;
+      const q = session.questions[session.currentIndex];
+      session.scrambleSelected.splice(orderIdx, 1);
+      const area = document.getElementById(`interaction-area`);
+      if (area) renderScrambleUI(q, area);
+    }
+
+    function clearScrambleTray() {
+      if (!session || session.currentSolved) return;
+      const q = session.questions[session.currentIndex];
+      session.scrambleSelected = [];
+      const area = document.getElementById(`interaction-area`);
+      if (area) renderScrambleUI(q, area);
+    }
+
+    function checkScrambleAnswer() {
+      if (!session || session.currentSolved) return;
+      const q = session.questions[session.currentIndex];
+      const built = session.scrambleSelected.map(function (i) { return q.shuffledTokens[i]; }).join(` `);
+      const target = q.tokens.join(` `);
+
+      if (built === target) {
+        markQuestionSuccess(q);
+        const area = document.getElementById(`interaction-area`);
+        if (area) renderScrambleUI(q, area);
+      } else {
+        triggerMicroCoach(q);
+      }
+    }
+
+    /* --- Type 3: Debug Detective --- */
+    function renderDebugUI(q, area) {
+      const segHTML = q.segments.map(function (seg, idx) {
+        let cls = `debug-segment`;
+        let disabled = session.currentSolved || session.debugBugFound;
+        if (session.debugBugFound && idx === q.bugIndex) {
+          cls += ` is-target-found`;
+        }
+        return `<button type="button" class="${cls}" data-seg="${idx}" ${disabled ? `disabled` : ``} onclick="handleDebugSegmentClick(${idx})">${seg}</button>`;
+      }).join(``);
+
+      let fixHTML = ``;
+      if (session.debugBugFound && !session.currentSolved) {
+        fixHTML = `
+          <div class="debug-fix-panel">
+            <p class="debug-fix-title">🔍 抓到問題片段了！請選擇正確的改法：</p>
+            <div class="options-grid">
+              ${q.fixOptions.map(function (opt, idx) {
+                return `
+                  <button type="button" class="option-btn" data-fix-idx="${idx}" onclick="handleDebugFixClick(${idx})">
+                    <span class="option-letter">${idx + 1}</span>
+                    <span class="option-text">${opt}</span>
+                  </button>
+                `;
+              }).join(``)}
+            </div>
+          </div>
+        `;
+      }
+
+      area.innerHTML = `
+        <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+          <div class="debug-sentence">${segHTML}</div>
+          ${fixHTML}
+        </div>
+      `;
+    }
+
+    function handleDebugSegmentClick(segIdx) {
+      if (!session || session.currentSolved || session.debugBugFound) return;
+      const q = session.questions[session.currentIndex];
+      const segBtns = document.querySelectorAll(`#interaction-area .debug-segment`);
+
+      if (segIdx === q.bugIndex) {
+        session.debugBugFound = true;
+        const area = document.getElementById(`interaction-area`);
+        if (area) renderDebugUI(q, area);
+        const fb = document.getElementById(`feedback-box`);
+        if (fb) fb.className = `feedback-box`;
+      } else {
+        if (segBtns[segIdx]) {
+          segBtns[segIdx].classList.add(`is-not-bug`);
+          segBtns[segIdx].disabled = true;
+        }
+        triggerMicroCoach(q, `這一段沒寫錯喔！再找找句子裡哪裡怪怪的～`);
+      }
+    }
+
+    function handleDebugFixClick(fixIdx) {
+      if (!session || session.currentSolved) return;
+      const q = session.questions[session.currentIndex];
+      const chosen = q.fixOptions[fixIdx];
+      const btns = document.querySelectorAll(`#interaction-area .option-btn`);
+
+      if (chosen === q.correctFix) {
+        btns.forEach(function (b, i) {
+          b.disabled = true;
+          if (i === fixIdx) b.classList.add(`is-correct`);
+        });
+        markQuestionSuccess(q);
+      } else {
+        if (btns[fixIdx]) {
+          btns[fixIdx].classList.add(`is-wrong`);
+          btns[fixIdx].disabled = true;
+        }
+        triggerMicroCoach(q);
+      }
+    }
+
+    /* ==========================================================
+       7. MICRO-COACH & ADAPTIVE FEEDBACK
+       ========================================================== */
+    function triggerMicroCoach(q, customHeadline) {
+      session.currentHadMistake = true;
+      session.combo = 0;
+
+      const alreadyLogged = session.missedItems.some(function (m) { return m.questionId === q.id; });
+      if (!alreadyLogged && !q.isRevenge) {
+        session.missedItems.push({
+          questionId: q.id,
+          conceptTag: q.conceptTag,
+          domain: q.domain
+        });
+      }
+
+      renderHUD();
+
+      const fb = document.getElementById(`feedback-box`);
+      const title = document.getElementById(`feedback-title`);
+      const body = document.getElementById(`feedback-body`);
+      const comp = document.getElementById(`compare-strip`);
+      const compBad = document.getElementById(`compare-bad`);
+      const compGood = document.getElementById(`compare-good`);
+      const actions = document.getElementById(`coach-actions`);
+      const clueEl = document.getElementById(`clue-text`);
+
+      if (!fb || !title || !body || !actions) return;
+
+      fb.className = `feedback-box show is-coach`;
+      title.textContent = customHeadline || `🩹 微提示小卡：先別急，看看這裡的關鍵規則！`;
+      body.textContent = q.coachTip;
+
+      if (comp && compBad && compGood && q.wrongVsRight && q.wrongVsRight.length === 2) {
+        comp.style.display = `flex`;
+        compBad.textContent = q.wrongVsRight[0];
+        compGood.textContent = q.wrongVsRight[1];
+      } else if (comp) {
+        comp.style.display = `none`;
+      }
+
+      if (clueEl) {
+        clueEl.className = `clue-text`;
+        clueEl.textContent = ``;
+      }
+
+      actions.innerHTML = `
+        <button type="button" class="btn btn-primary" onclick="retryCurrentQuestion()">
+          ↺ 再試一次
+        </button>
+        <button type="button" class="btn btn-secondary" onclick="showExtraClue()">
+          💡 看線索
+        </button>
+      `;
+    }
+
+    function retryCurrentQuestion() {
+      if (!session || session.currentSolved) return;
+      const q = session.questions[session.currentIndex];
+      const fb = document.getElementById(`feedback-box`);
+      if (fb) fb.className = `feedback-box`;
+
+      if (q.type === `scramble`) {
+        session.scrambleSelected = [];
+        const area = document.getElementById(`interaction-area`);
+        if (area) renderScrambleUI(q, area);
+      }
+      // For mcq/phonics_sort/debug, previously tried wrong options stay softly marked so student picks from remaining choices!
+    }
+
+    function showExtraClue() {
+      if (!session) return;
+      const q = session.questions[session.currentIndex];
+      const clueEl = document.getElementById(`clue-text`);
+      if (clueEl && q) {
+        clueEl.textContent = `💡 小線索：${q.clue}`;
+        clueEl.className = `clue-text show`;
+      }
+    }
+
+    function markQuestionSuccess(q) {
+      session.currentSolved = true;
+      const firstTry = !session.currentHadMistake;
+
+      if (firstTry) {
+        session.combo += 1;
+        if (session.combo > session.maxCombo) {
+          session.maxCombo = session.combo;
+        }
+      }
+
+      if (q.isRevenge) {
+        session.revengeCleared = firstTry;
+      }
+
+      session.results.push({
+        id: q.id,
+        domain: q.domain,
+        conceptTag: q.conceptTag,
+        firstTryCorrect: firstTry,
+        isRevenge: Boolean(q.isRevenge)
+      });
+
+      // Check if we just finished the 6th question and should inject 1 adaptive Revenge Question
+      let injectedNow = false;
+      if (!session.revengeInjected && session.currentIndex === session.questions.length - 1 && session.missedItems.length > 0) {
+        const usedIds = {};
+        session.questions.forEach(function (item) { usedIds[item.id] = true; });
+        const revQ = findRevengeQuestion(session.missedItems, usedIds);
+        if (revQ) {
+          session.questions.push(revQ);
+          session.revengeInjected = true;
+          injectedNow = true;
+        }
+      }
+
+      renderHUD();
+
+      const fb = document.getElementById(`feedback-box`);
+      const title = document.getElementById(`feedback-title`);
+      const body = document.getElementById(`feedback-body`);
+      const comp = document.getElementById(`compare-strip`);
+      const clueEl = document.getElementById(`clue-text`);
+      const actions = document.getElementById(`coach-actions`);
+
+      if (!fb || !title || !body || !actions) return;
+
+      fb.className = `feedback-box show is-success`;
+      if (comp) comp.style.display = `none`;
+      if (clueEl) clueEl.className = `clue-text`;
+
+      if (q.isRevenge) {
+        title.textContent = firstTry
+          ? `🔥 復仇成功！你真的掌握這個規則了！`
+          : `✨ 訂正完成！多練習一次就更穩了！`;
+      } else if (firstTry) {
+        title.textContent = session.combo >= 2
+          ? `🌟 太棒了！${session.combo} 連勝！`
+          : `✅ 答對了！觀念很清楚！`;
+      } else {
+        title.textContent = `👏 訂正過關！記住這個規則就不會再錯囉！`;
+      }
+
+      body.textContent = q.coachTip;
+
+      const isLast = session.currentIndex >= session.questions.length - 1;
+      const nextLabel = injectedNow
+        ? `🔥 進入弱點復仇題 →`
+        : (isLast ? `📊 查看學習診斷卡 →` : `下一題 →`);
+
+      actions.innerHTML = `
+        <button type="button" class="btn btn-primary" onclick="advanceQuestion()">
+          ${nextLabel}
+        </button>
+      `;
+
+      // Auto-read correct English sentence if audio available? Keep speech user-initiated or gentle: let's keep speech purely on "聽發音" click as requested ("保留單純的聽發音按鈕").
+    }
+
+    function advanceQuestion() {
+      if (!session) return;
+      stopSpeech();
+      session.currentIndex += 1;
+      if (session.currentIndex >= session.questions.length) {
+        finishSession();
+      } else {
+        renderCurrentQuestion();
+      }
+    }
+
+    /* ==========================================================
+       8. DIAGNOSTIC REPORT CARD & PERSONALIZED ADVICE
+       ========================================================== */
+    function finishSession() {
+      if (!session) return;
+
+      const mainResults = session.results.filter(function (r) { return !r.isRevenge; });
+      const totalMain = mainResults.length || 1;
+      const firstTryCount = mainResults.filter(function (r) { return r.firstTryCorrect; }).length;
+      const accuracy = Math.round((firstTryCount / totalMain) * 100);
+
+      // Earned stars (1-3)
+      let stars = 1;
+      let rankTitle = `🌱 穩健探索家`;
+      if (accuracy >= 84 || (accuracy >= 67 && session.revengeCleared === true)) {
+        stars = 3;
+        rankTitle = `🏆 英語闖關王`;
+      } else if (accuracy >= 50) {
+        stars = 2;
+        rankTitle = `🌟 潛力冒險家`;
+      }
+
+      // Save best stars for this unit
+      const prevStars = appPersistentState.unitStars[session.unitId] || 0;
+      if (stars > prevStars) {
+        appPersistentState.unitStars[session.unitId] = stars;
+        persistState();
+      }
+
+      // Domain Mastery calculation (includes revenge result as recovery boost!)
+      const calcDomainPct = function (domainName) {
+        const items = session.results.filter(function (r) { return r.domain === domainName; });
+        if (!items.length) return 100;
+        let pts = 0;
+        items.forEach(function (r) {
+          pts += r.firstTryCorrect ? 1 : 0.4;
+        });
+        return Math.min(100, Math.round((pts / items.length) * 100));
+      };
+
+      const domainScores = {
+        Vocab: calcDomainPct(`Vocab`),
+        Grammar: calcDomainPct(`Grammar`),
+        Phonics: calcDomainPct(`Phonics`)
+      };
+
+      // Populate Header
+      const nickname = appPersistentState.nickname || `六年級小冒險家`;
+      const now = new Date();
+      const dateStr = `${now.getFullYear()}/${String(now.getMonth() + 1).padStart(2, `0`)}/${String(now.getDate()).padStart(2, `0`)} ${String(now.getHours()).padStart(2, `0`)}:${String(now.getMinutes()).padStart(2, `0`)}`;
+
+      const titleEl = document.getElementById(`diag-unit-title`);
+      const metaEl = document.getElementById(`diag-meta`);
+      const starsEl = document.getElementById(`diag-stars`);
+      const rankEl = document.getElementById(`diag-rank`);
+      if (titleEl) titleEl.textContent = `${session.unitObj.badge}：${session.unitObj.titleEn}`;
+      if (metaEl) metaEl.textContent = `冒險者：${nickname}｜時間：${dateStr}`;
+      if (starsEl) starsEl.textContent = `⭐`.repeat(stars) + `☆`.repeat(3 - stars);
+      if (rankEl) rankEl.textContent = rankTitle;
+
+      // Populate KPIs
+      const accEl = document.getElementById(`kpi-accuracy`);
+      const comboEl = document.getElementById(`kpi-combo`);
+      const revEl = document.getElementById(`kpi-revenge`);
+      if (accEl) accEl.textContent = `${accuracy}%`;
+      if (comboEl) comboEl.textContent = String(session.maxCombo);
+      if (revEl) {
+        if (!session.revengeInjected) {
+          revEl.textContent = `零失誤通關`;
+        } else if (session.revengeCleared === true) {
+          revEl.textContent = `復仇成功 🔥`;
+        } else {
+          revEl.textContent = `已訂正完成`;
+        }
+      }
+
+      // Populate Mastery Bars & Lights
+      updateMasteryBar(`vocab`, domainScores.Vocab);
+      updateMasteryBar(`grammar`, domainScores.Grammar);
+      updateMasteryBar(`phonics`, domainScores.Phonics);
+
+      // Generate 1-2 warm, evidence-based action suggestions
+      const adviceList = document.getElementById(`advice-list`);
+      if (adviceList) {
+        const lines = buildPersonalizedAdvice(domainScores);
+        adviceList.innerHTML = lines.map(function (txt) {
+          return `<li>${txt}</li>`;
+        }).join(``);
+      }
+
+      switchScreen(`screen-report`);
+    }
+
+    function updateMasteryBar(key, pct) {
+      const bar = document.getElementById(`bar-${key}`);
+      const light = document.getElementById(`light-${key}`);
+      if (!bar || !light) return;
+
+      let stateClass = `is-green`;
+      let stateLabel = `🟢 精熟 ${pct}%`;
+      if (pct < 50) {
+        stateClass = `is-red`;
+        stateLabel = `🔴 需補強 ${pct}%`;
+      } else if (pct < 80) {
+        stateClass = `is-yellow`;
+        stateLabel = `🟡 練習中 ${pct}%`;
+      }
+
+      bar.style.width = `${pct}%`;
+      bar.className = `mastery-fill ${stateClass}`;
+      light.className = `light-badge ${stateClass}`;
+      light.textContent = stateLabel;
+    }
+
+    function buildPersonalizedAdvice(domainScores) {
+      const domainNamesZh = {
+        Vocab: `單字與動詞變化`,
+        Grammar: `句型與文法結構`,
+        Phonics: `Phonics 自然發音`
+      };
+
+      const lines = [];
+      const strongDomains = Object.keys(domainScores).filter(function (k) { return domainScores[k] >= 80; });
+
+      if (strongDomains.length === 3) {
+        lines.push(`太厲害了！你在「${session.unitObj.badge}」的單字、句型與自然發音全都達到精熟綠燈，可以直接挑戰「Review 綜合挑戰」或「全冊大混戰」囉！`);
+      } else if (strongDomains.length > 0) {
+        const strongText = strongDomains.map(function (k) { return domainNamesZh[k]; }).join(`與`);
+        lines.push(`你在「${strongText}」表現非常穩健！${session.revengeCleared ? `而且剛才在弱點復仇題順利逆轉過關，學習調整力很棒！` : ``}`);
+      } else {
+        lines.push(`這次挑戰勇敢完成了所有題目並訂正過關，每一次「微提示小卡」的練習都在幫大腦把英語規則記更牢！`);
+      }
+
+      if (session.missedItems.length > 0) {
+        const firstMissedTag = session.missedItems[0].conceptTag;
+        if (CONCEPT_ADVICE[firstMissedTag]) {
+          lines.push(CONCEPT_ADVICE[firstMissedTag]);
+        }
+      } else {
+        lines.push(`建議點擊下方「重新挑戰（全新題目組合）」，試試不同題型與隨機選項，確認自己完全不靠背位置也能全對！`);
+      }
+
+      return lines.slice(0, 2);
+    }
+
+    function toggleScreenshotMode(enable) {
+      document.body.classList.toggle(`screenshot-mode`, Boolean(enable));
+    }
+
+    /* ==========================================================
+       9. INITIALIZATION
+       ========================================================== */
+    initSpeech();
+    renderHome();
+    loadPersistentState();
+  </script>
+</body>
+</html>
